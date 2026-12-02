@@ -10,8 +10,8 @@ export async function SiteFooter({ config }: { config: PublicConfig }) {
     <footer className="footer">
       <span>{localized(locale, config.legalDisclaimer.en, config.legalDisclaimer.zh ?? config.legalDisclaimer.en)}</span>
       <nav aria-label="Footer">
-        <a href="https://x.com/tapeid_xyz" target="_blank" rel="noreferrer">X</a>
-        <a href="https://github.com/tapeid/tapeid" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://x.com/TapeId_AI" target="_blank" rel="noreferrer">X</a>
+        <a href="https://github.com/motiusrobotics/tapeid" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://t.me/tapeid_xyz" target="_blank" rel="noreferrer">Telegram</a>
         <a href={`mailto:${config.supportEmail}`}>{tr('Email', '邮箱')}</a>
         <Link href="/verify">{tr('Verify a record', '验证记录')}</Link>
