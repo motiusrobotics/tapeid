@@ -1,0 +1,72 @@
+{
+  "$comment": "Rule 6: prices are configuration. The first 5-15 character name has no registration fee after X activation; the user pays X Layer gas. Four characters cost $5, three cost $20, and 1-2 stay with the project. A standard own Guard Circuit is $9.",
+  "currency": "OKB",
+  "$comment_units": "All length thresholds use limits.lengthMetric (default: display width, so one CJK character counts as two).",
+  "freeTier": {
+    "minUnits": 5
+  },
+  "$comment_ladder": "A name is priced by how few characters it has, because that is what makes it worth remembering. The first name of five characters or more is free for every wallet, one per wallet (D20, 2026-10-02 — revises D17: the free rail is open, quota and budget caps are the abuse guard). What costs money is being short (3-4 needs an invitation or a purchase), and taking more names than the free one.",
+  "premiumTiers": [
+    {
+      "id": "tier-1",
+      "minCodePoints": 1,
+      "maxCodePoints": 1,
+      "priceUsd": 500,
+      "status": "approved",
+      "$comment": "Kept by the project: 1-2 character names are below limits.minLabelUnitsPremium."
+    },
+    {
+      "id": "tier-2",
+      "minCodePoints": 2,
+      "maxCodePoints": 2,
+      "priceUsd": 100,
+      "status": "approved",
+      "$comment": "Kept by the project: 1-2 character names are below limits.minLabelUnitsPremium."
+    },
+    {
+      "id": "tier-3",
+      "minCodePoints": 3,
+      "maxCodePoints": 3,
+      "priceUsd": 20,
+      "status": "approved",
+      "$comment": "On sale once purchase is enabled."
+    },
+    {
+      "id": "tier-4",
+      "minCodePoints": 4,
+      "maxCodePoints": 4,
+      "priceUsd": 5,
+      "status": "approved"
+    }
+  ],
+  "purchase": {
+    "enabled": false,
+    "$comment": "X Layer checkout stays off until the treasury and final price are confirmed. NAND and tape-out costs are added separately and are never hidden in the platform price.",
+    "currency": "OKB",
+    "priceUsd": 9,
+    "mode": "native",
+    "nativePrice": "0.1033",
+    "token": "",
+    "tokenDecimals": 18,
+    "treasury": "",
+    "quoteTtlMinutes": 30,
+    "additionalNameEnabled": false
+  },
+  "additionalName": {
+    "$comment": "Beyond the one free name per wallet, a longer name is one dollar (D19).",
+    "priceUsd": 1
+  },
+  "standardCircuitUsd": 9,
+  "certification": {
+    "monthlyUsd": 5,
+    "status": "approved",
+    "phase": 5
+  },
+  "certificateBonus": {
+    "$comment": "Tape out a rule certificate on the TapeID processor and get one four-character name free (the Genesis offer). One name per certificate circuit, checked on chain at claim time; the first `cap` certificates only. Three-character names stay paid.",
+    "enabled": true,
+    "units": 4,
+    "cap": 1000,
+    "label": "Genesis"
+  }
+}

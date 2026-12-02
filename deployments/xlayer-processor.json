@@ -1,0 +1,35 @@
+{
+  "chainId": 196,
+  "owner": "0x3f665386b41fa15c5cccee983050a236e6a10108",
+  "processor": "0xba2bdac7d42d1b141cf43e8b5d0a9ffb19fc91c0",
+  "transistors": "0x165320d844b38f3b8408576d7ad7ea87206aab9d",
+  "circuitId": "1",
+  "netlistBytes": 315,
+  "netlistSha256": "311600a660664000a6dfc2eee62e81e64ec3b3fb93a6693e966e5b7079585ee0",
+  "transactions": {
+    "approve-factory": "0x415ea632f616cffe81e18e6fe19cc044077cd90c1841e3548a3adfdcbc18b136",
+    "create-processor": "0xd214bbe995dcc1f6a148fc9486f9c99f8c7094c962ffe6495fea71c61673596b",
+    "approve-transistors": "0x099f0ffff7f115c70e5b89b1e0a65388313f1281b6e1e0638ddedb07ffdf7866",
+    "mint-nand": "0x00a10f1d8d6abddcb4d457f54d3902eae5e5a2793e6f3029dccc19e0ad7b1a21",
+    "tapeout": "0x97da46ecbcb5b43bd858dc005c43ae5cf23eb4d6a7f33c5e9613a0fb0eb50721"
+  },
+  "completed": [
+    "approve-factory",
+    "create-processor",
+    "approve-transistors",
+    "mint-nand",
+    "tapeout"
+  ],
+  "verified": {
+    "at": "2026-12-02T03:23:41.098Z",
+    "wallet": "0x3f665386b41fa15c5cccee983050a236e6a10108",
+    "storedBytesMatch": true,
+    "answers": {
+      "0": 2,
+      "17": 3,
+      "255": 3,
+      "511": 0,
+      "1023": 0
+    }
+  }
+}

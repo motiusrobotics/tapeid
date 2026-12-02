@@ -1,0 +1,18 @@
+{
+  "$comment": "Native-payment package checkout. One wallet transaction; no ERC-20 approval.",
+  "chain": {
+    "name": "sepolia",
+    "chainId": 11155111,
+    "rpcUrl": "https://ethereum-sepolia-rpc.publicnode.com",
+    "explorer": "https://sepolia.etherscan.io"
+  },
+  "deployer": "0x08706dB9506D2fC3f2a61354b815d3b60611437c",
+  "registrar": "0x72270b9faf7533797a358275c2867e49dd5df4ab",
+  "processor": "0x51a5df2b4af3c4190fa7e5729e335e79b0f9051a",
+  "checkout": "0x4fd40e2e80b742cfe693f20d8e81664c5d06af90",
+  "previousCheckout": "0xbd868c0ff3ec0ba7884416f5bfdabbf7b3176ac7",
+  "transactions": {
+    "checkout": "0x4ed42de2c92ac64e309c4ab380ed39ae4f7e7c43b0715fded8324271cf5a33ef",
+    "setRelayer": "0xc87fef7380d61c4a0dc77091aed891340bb8d25aa0e928048bed121d38ed15b4"
+  }
+}

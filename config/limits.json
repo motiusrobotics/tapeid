@@ -1,0 +1,55 @@
+{
+  "$comment": "Rule 6: every quota and limit is configuration. Names are 3-15 characters of a-z, 0-9 and inner hyphens (1-2 character names are kept by the project). Phase 1 acceptance tests read these values.",
+  "freeNamesPerWallet": 1,
+  "freeNamesTotalCap": 500,
+  "lengthMetric": "code-points",
+  "minLabelUnitsPremium": 3,
+  "maxLabelUnits": 15,
+  "maxLabelBytes": 255,
+  "labelPolicy": {
+    "asciiOnly": true,
+    "allowEmoji": false,
+    "disallowMixedConfusableScripts": true,
+    "disallowEdgeHyphen": true
+  },
+  "sponsorship": {
+    "$comment": "No issuer or gas budget is configured for TapeID. Keep every sponsorship allowance at zero until independently configured and tested.",
+    "perWalletPerDay": 0,
+    "perWalletLifetime": 0,
+    "platformPerDay": 0,
+    "platformTotalCapUsd": 0,
+    "estimatedGasUsdPerName": 0,
+    "xCampaign": {
+      "enabled": true,
+      "officialPostUrl": "https://x.com/TapeId_AI/status/2127992685747122213",
+      "postTemplate": {
+        "en": "Not a profile. Not points. A real onchain identity for my Agent: a wallet-owned name with spending limits enforced through verifiable TapeOut circuits on X Layer. A wallet gives AI hands; TapeID gives it limits. #TapeID @TapeOutWorld @XLayerOfficial",
+        "zh": "不是头像，不是积分，而是一张真正属于 Agent 的链上身份证：名字归钱包，花钱规则由 X Layer 上的 TapeOut 电路验证。钱包给 AI 一双手，TapeID 给它底线。 #TapeID @TapeOutWorld @XLayerOfficial"
+      },
+      "requiredHashtags": ["#TapeID"],
+      "requiredMentions": ["@TapeOutWorld", "@XLayerOfficial"],
+      "requiredText": ["TapeID"],
+      "maxClaimsTotal": 500,
+      "maxClaimsPerDay": 50
+    }
+  },
+  "registrationRequest": {
+    "confirmTokenTtlMinutes": 15,
+    "maxOpenRequestsPerHost": 10,
+    "maxOpenRequestsPerOwner": 5
+  },
+  "rateLimits": {
+    "availabilityPerMinutePerIp": 60,
+    "claimPerHourPerWallet": 5,
+    "claimPerHourPerIp": 12,
+    "mcpRequestsPerHourPerHost": 120,
+    "certificationIntentsPerHourPerIp": 5,
+    "paymentBindPerHourPerWallet": 3,
+    "passportPerHourPerIp": 60
+  },
+  "purchase": {
+    "$comment": "D19: caps for the paid rail. Paid names bypass the free-claim quota entirely; these keep issuer-gas exposure bounded.",
+    "perDayPerWallet": 20,
+    "maxOpenQuotesPerOwner": 5
+  }
+}

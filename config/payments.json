@@ -1,0 +1,11 @@
+{
+  "$comment": "Public rules for what counts as a payment stamp. These are published in every passport response, so a reader never has to trust a number they cannot check the rules for. Stablecoins are treated as $1 (both USDG and USDC are 6-decimal); only transfers SENT by the bound address after it was bound are scanned.",
+  "enabled": false,
+  "minTransferUsd": 0.01,
+  "perCounterpartyPerDayCap": 3,
+  "counterpartyWhitelist": [],
+  "whitelistNote": "Known x402 facilitator or merchant payee addresses, lowercase. Empty at launch: a counterparty qualifies by holding a TapeID name. Add addresses here only for payees that are verifiably real services.",
+  "cumulativeBandsUsd": [10, 100, 1000, 5000],
+  "maxProofs": 5,
+  "freshSeconds": 300
+}

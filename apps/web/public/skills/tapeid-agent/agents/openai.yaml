@@ -1,0 +1,4 @@
+interface:
+  display_name: "TapeID Agent"
+  short_description: "Mint and test TapeID payment rules on BSC Testnet"
+  default_prompt: "Use $tapeid-agent to inspect my BSC Testnet wallet and prepare a TapeID AI spending NFT without spending until I confirm."

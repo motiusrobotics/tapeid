@@ -1,0 +1,29 @@
+{
+  "name": "@tapeid/circuit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rule certificates for TapeID: the TapeForge rule-to-NAND compiler, the spending-guard circuit, the transfer record, and TapeOut reads on BNB Chain.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "viem": "2.56.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

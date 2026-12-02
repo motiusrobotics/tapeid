@@ -1,0 +1,55 @@
+{
+  "$comment": "Public-claim gates for TapeID. No deployment, payment, audit, integration or other evidence is inherited from the source project. Every gate remains closed until TapeID itself has reproducible evidence.",
+  "updated": "2026-10-25",
+  "note": "Checked by scripts/check-public-claims.mjs. Setting allowed to true requires evidence that can be independently checked.",
+  "gates": {
+    "nameImmutability": {
+      "allowed": false,
+      "blockedBecause": "TapeID has no deployed name registry or reviewed administration policy.",
+      "howToOpen": "Deploy TapeID independently, verify the administration model, and record reproducible evidence before making immutability claims.",
+      "updated": "2026-10-25"
+    },
+    "recordContract": {
+      "allowed": false,
+      "blockedBecause": "TapeID has no deployed delivery-record contract.",
+      "howToOpen": "Deploy and test the record contract, then record its address and deployment evidence.",
+      "updated": "2026-10-25"
+    },
+    "externalVerifier": {
+      "allowed": false,
+      "blockedBecause": "No independent verifier has issued a TapeID delivery verdict.",
+      "howToOpen": "Obtain a reproducible verdict from an independent verifier and record its identity and evidence.",
+      "updated": "2026-10-25"
+    },
+    "externalAudit": {
+      "allowed": false,
+      "blockedBecause": "TapeID contracts have not received an external audit.",
+      "howToOpen": "Complete an external audit and record its report and scope.",
+      "updated": "2026-10-25"
+    },
+    "standardMerged": {
+      "allowed": false,
+      "blockedBecause": "TapeID does not claim a merged standard.",
+      "howToOpen": "Open this gate only if a cited standard is actually merged and its status is independently verifiable.",
+      "updated": "2026-10-25"
+    },
+    "sponsorKey": {
+      "allowed": false,
+      "blockedBecause": "TapeID has no configured issuer, sponsored registration or deployment.",
+      "howToOpen": "Configure a TapeID-only issuer and complete a fresh end-to-end registration test without inherited keys or contracts.",
+      "updated": "2026-10-25"
+    },
+    "paidPurchase": {
+      "allowed": false,
+      "blockedBecause": "TapeID paid purchase is disabled and has no token, treasury or deployment.",
+      "howToOpen": "Configure and test a TapeID-only payment flow before enabling purchase or making paid-availability claims.",
+      "updated": "2026-10-25"
+    },
+    "paymentStamps": {
+      "allowed": false,
+      "blockedBecause": "TapeID payment stamps are disabled and have no scanning chains or deployment.",
+      "howToOpen": "Configure and independently test payment stamps before enabling this claim.",
+      "updated": "2026-10-25"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TapeID Processor · X Layer</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090c11;--card:#111720;--line:#283343;--ink:#f5f7fa;--muted:#98a4b5;--ok:#58d68d;--bad:#ff7a85;--warn:#ffc66d;--accent:#7da8ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#172640,transparent 38%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}
+    main{width:min(860px,calc(100% - 30px));margin:36px auto}h1{font-size:clamp(30px,6vw,52px);line-height:1.04;margin:8px 0}p{color:var(--muted)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}.row{display:flex;gap:10px;flex-wrap:wrap}
+    button{border:0;border-radius:12px;padding:12px 17px;font-weight:700;background:var(--accent);color:#07101f;cursor:pointer}button.secondary{background:#202b39;color:var(--ink);border:1px solid #344157}button:disabled{opacity:.45;cursor:not-allowed}
+    code,.mono{font-family:ui-monospace,Menlo,monospace;word-break:break-all}.status{padding:12px;border-radius:12px;background:#0c1420;border:1px solid #2e4464;margin-top:14px;white-space:pre-wrap}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+    dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px}dt{color:var(--muted)}dd{margin:0}
+  </style>
+</head>
+<body><main>
+  <div class="mono">X Layer · chain 196</div>
+  <h1>TapeID Processor<br>只创建处理器并流片一张 Guard</h1>
+  <p>不部署注册表、不部署市场。这里只做 1,000,000 NAND 供应、0.0001 BEM/NAND，并流片 45 门 Guard。</p>
+  <section class="card">
+    <div class="row"><button id="connect">连接 OKX Wallet</button><button id="refresh" class="secondary">刷新</button></div>
+    <div id="wallet" class="status">尚未连接。</div>
+  </section>
+  <section class="card">
+    <dl><dt>需要 OKB</dt><dd>约 0.005（只需部署钱包）</dd><dt>需要 BEM</dt><dd id="needBem">0.1145</dd><dt>处理器名称</dt><dd>TapeID</dd><dt>供应</dt><dd>1,000,000 NAND</dd><dt>单 NAND</dt><dd>0.0001 BEM</dd></dl>
+  </section>
+  <section class="card">
+    <h2 id="label">等待连接</h2>
+    <div class="row"><button id="advance" disabled>签名下一笔</button><button id="verify" class="secondary" disabled>核验链上电路</button></div>
+    <div id="progress" class="status">尚未开始。</div>
+  </section>
+  <section class="card"><h2>结果</h2><div id="result" class="status">—</div></section>
+</main>
+<script>
+let account=null,snapshot=null,busy=false;
+const $=id=>document.getElementById(id);
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{'content-type':'application/json',...(opt.headers||{})}});const j=await r.json();if(!r.ok)throw new Error(j.error||`HTTP ${r.status}`);return j}
+function msg(t,cls=''){ $('progress').className=`status ${cls}`;$('progress').textContent=t }
+function render(){if(!snapshot)return; $('needBem').textContent=snapshot.needs.bem; if(snapshot.balances){$('wallet').textContent=`钱包：${account}\nOKB：${Number(snapshot.balances.okb).toFixed(6)}\nBEM：${snapshot.balances.bem}\nNAND：${snapshot.balances.nand}`; $('wallet').className='status ok'} $('label').textContent=snapshot.label; $('advance').disabled=busy||!account||snapshot.current==='done'; $('advance').textContent=snapshot.current==='verify'?'执行只读核验':'签名下一笔'; $('verify').disabled=busy||!account||!snapshot.state.circuitId; const s=snapshot.state; $('result').innerHTML=s.verified?`<span class="ok">已验证</span><br>Processor：<code>${s.processor}</code><br>Transistors：<code>${s.transistors}</code><br>Circuit：#${s.circuitId}<br>Eval：${JSON.stringify(s.verified.answers)}`:`Processor：${s.processor||'—'}<br>Transistors：${s.transistors||'—'}<br>Circuit：${s.circuitId||'—'}`}
+async function refresh(){if(!account)return;snapshot=await api(`/api/status?wallet=${encodeURIComponent(account)}`);render()}
+async function connect(){if(!window.ethereum)throw new Error('没有检测到钱包');[account]=await window.ethereum.request({method:'eth_requestAccounts'});const cid=await window.ethereum.request({method:'eth_chainId'});if(cid.toLowerCase()!=='0xc4'){try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0xc4'}]})}catch(e){if(e.code===4902)await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0xc4',chainName:'X Layer',nativeCurrency:{name:'OKB',symbol:'OKB',decimals:18},rpcUrls:['https://rpc.xlayer.tech'],blockExplorerUrls:['https://www.oklink.com/xlayer']}]});else throw e}}await refresh()}
+async function wait(h){for(let i=0;i<180;i++){const r=await window.ethereum.request({method:'eth_getTransactionReceipt',params:[h]});if(r)return r;await new Promise(x=>setTimeout(x,1500))}throw new Error('确认超时')}
+async function advance(){if(busy)return;if(snapshot.current==='verify')return verify();busy=true;render();try{const tx=await api('/api/prepare',{method:'POST',body:JSON.stringify({wallet:account})});if(tx.kind==='done'){await refresh();return}msg(`请在钱包确认：${tx.label}`);const h=await window.ethereum.request({method:'eth_sendTransaction',params:[{from:account,to:tx.to,data:tx.data,value:`0x${BigInt(tx.value).toString(16)}`}]});msg(`已发送 ${h}\n等待确认…`);await wait(h);msg('交易已确认，正在复核…');snapshot=await api('/api/confirm',{method:'POST',body:JSON.stringify({wallet:account,hash:h})});msg(`完成：${tx.label}`,'ok');await refresh()}catch(e){msg(e.message||String(e),'bad')}finally{busy=false;render()}}
+async function verify(){busy=true;try{msg('正在读取 netlist 并调用 eval…');snapshot=await api('/api/verify',{method:'POST',body:JSON.stringify({wallet:account})});msg('核验通过：链上字节与本地网表一致。','ok')}catch(e){msg(e.message||String(e),'bad')}finally{busy=false;render()}}
+$('connect').onclick=()=>connect().catch(e=>msg(e.message,'bad'));$('refresh').onclick=()=>refresh().catch(e=>msg(e.message,'bad'));$('advance').onclick=advance;$('verify').onclick=verify;
+</script></body></html>

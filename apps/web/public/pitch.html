@@ -1,0 +1,3010 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="TapeID：给 Agentic Wallet 一套可执行、可验证、可转让的 AI 权限。"
+    />
+    <meta name="theme-color" content="#123e34" />
+    <title>TapeID Pitch — 钱包给 AI 一双手，TapeID 给它底线</title>
+    <style>
+      :root {
+        --paper: #f2f3ef;
+        --paper-2: #e7e9e2;
+        --card: #fbfcf8;
+        --ink: #17211d;
+        --ink-2: #45534d;
+        --ink-3: #68746f;
+        --line: #ccd2ca;
+        --green: #123e34;
+        --green-2: #1d5b4b;
+        --sand: #d8c48f;
+        --sand-2: #f1e6c5;
+        --coral: #d36545;
+        --red: #a93c2b;
+        --white: #fffef9;
+        --shadow: 0 22px 70px rgba(18, 62, 52, 0.13);
+        --radius-lg: 30px;
+        --radius-md: 20px;
+        --radius-sm: 13px;
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+        --mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Menlo, Consolas,
+          monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 8% 2%, rgba(216, 196, 143, 0.32), transparent 24rem),
+          var(--paper);
+        font-family: var(--font);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        content: "";
+        pointer-events: none;
+        opacity: 0.26;
+        background-image:
+          linear-gradient(rgba(18, 62, 52, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(18, 62, 52, 0.055) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: linear-gradient(to bottom, black, transparent 72%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid rgba(18, 62, 52, 0.13);
+        background: rgba(242, 243, 239, 0.9);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-inner {
+        display: flex;
+        min-height: 72px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 850;
+        letter-spacing: -0.03em;
+      }
+
+      .brand-mark {
+        position: relative;
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 10px;
+        color: var(--sand-2);
+        background: var(--green);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      }
+
+      .brand-mark::before,
+      .brand-mark::after {
+        position: absolute;
+        width: 15px;
+        height: 4px;
+        content: "";
+        border-radius: 99px;
+        background: currentColor;
+        transform: rotate(-25deg);
+      }
+
+      .brand-mark::after {
+        transform: rotate(25deg) translateY(5px);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        color: var(--ink-2);
+        font-size: 14px;
+        font-weight: 650;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+      }
+
+      .nav-links a:hover {
+        color: var(--green);
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 0 16px;
+        border-radius: 99px;
+        color: var(--white) !important;
+        background: var(--green);
+      }
+
+      .hero {
+        display: grid;
+        min-height: calc(100vh - 72px);
+        padding: 78px 0 68px;
+        grid-template-columns: minmax(0, 1.08fr) minmax(390px, 0.92fr);
+        align-items: center;
+        gap: 64px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 24px;
+        padding: 7px 12px;
+        border: 1px solid rgba(18, 62, 52, 0.2);
+        border-radius: 999px;
+        color: var(--green);
+        background: rgba(255, 254, 249, 0.58);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.05em;
+      }
+
+      .pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #2ba76f;
+        box-shadow: 0 0 0 5px rgba(43, 167, 111, 0.12);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 830px;
+        margin-bottom: 28px;
+        font-size: clamp(52px, 7vw, 94px);
+        font-weight: 900;
+        letter-spacing: -0.065em;
+        line-height: 0.99;
+      }
+
+      .hero h1 span {
+        display: block;
+        color: var(--green);
+      }
+
+      .hero-lede {
+        max-width: 730px;
+        margin-bottom: 30px;
+        color: var(--ink-2);
+        font-size: clamp(18px, 2.1vw, 24px);
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 52px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 22px;
+        border: 1px solid var(--green);
+        border-radius: 13px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 800;
+        transition:
+          transform 180ms ease,
+          background 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        color: var(--white);
+        background: var(--green);
+      }
+
+      .button-secondary {
+        color: var(--green);
+        background: rgba(255, 254, 249, 0.7);
+      }
+
+      .hero-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+        color: var(--ink-3);
+        font-size: 13px;
+      }
+
+      .hero-facts span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .hero-facts b {
+        color: var(--green);
+      }
+
+      .hero-visual {
+        position: relative;
+        overflow: clip;
+        min-height: 570px;
+      }
+
+      .orbit {
+        position: absolute;
+        inset: 27px -24px;
+        border: 1px solid rgba(18, 62, 52, 0.14);
+        border-radius: 50%;
+        transform: rotate(-12deg);
+      }
+
+      .orbit::before,
+      .orbit::after {
+        position: absolute;
+        content: "";
+        border: 1px solid rgba(18, 62, 52, 0.12);
+        border-radius: inherit;
+      }
+
+      .orbit::before {
+        inset: 55px;
+      }
+
+      .orbit::after {
+        inset: 118px;
+      }
+
+      .system-card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(405px, 90%);
+        padding: 23px;
+        border: 1px solid rgba(18, 62, 52, 0.16);
+        border-radius: var(--radius-lg);
+        background: rgba(255, 254, 249, 0.88);
+        box-shadow: var(--shadow);
+        transform: translate(-50%, -50%) rotate(2deg);
+        backdrop-filter: blur(14px);
+      }
+
+      .system-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        color: var(--ink-3);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+      }
+
+      .system-dots {
+        display: flex;
+        gap: 5px;
+      }
+
+      .system-dots i {
+        display: block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--line);
+      }
+
+      .agent-node {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 15px;
+        border-radius: 18px;
+        color: var(--white);
+        background: var(--green);
+      }
+
+      .agent-icon {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .agent-icon svg {
+        width: 27px;
+        height: 27px;
+      }
+
+      .agent-node small {
+        display: block;
+        margin-bottom: 4px;
+        color: #bfd0c9;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+
+      .agent-node strong {
+        font-size: 17px;
+      }
+
+      .system-connector {
+        position: relative;
+        height: 32px;
+        margin-left: 42px;
+        border-left: 1px dashed rgba(18, 62, 52, 0.35);
+      }
+
+      .system-connector::after {
+        position: absolute;
+        bottom: -3px;
+        left: -4px;
+        width: 7px;
+        height: 7px;
+        content: "";
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      .policy-stack {
+        display: grid;
+        gap: 9px;
+      }
+
+      .policy-row {
+        display: grid;
+        min-height: 55px;
+        padding: 10px 13px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--white);
+        grid-template-columns: 31px 1fr auto;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .policy-row .num {
+        display: grid;
+        width: 31px;
+        height: 31px;
+        place-items: center;
+        border-radius: 10px;
+        color: var(--green);
+        background: var(--sand-2);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .policy-row b {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 13px;
+      }
+
+      .policy-row small {
+        display: block;
+        color: var(--ink-3);
+        font-size: 11px;
+        line-height: 1.45;
+      }
+
+      .decision {
+        padding: 6px 9px;
+        border-radius: 99px;
+        font-family: var(--mono);
+        font-size: 9px;
+        font-weight: 800;
+      }
+
+      .allow {
+        color: #126044;
+        background: #dff2e7;
+      }
+
+      .ask {
+        color: #74550a;
+        background: #f6e9be;
+      }
+
+      .deny {
+        color: #963525;
+        background: #f5d9d2;
+      }
+
+      .floating-tag {
+        position: absolute;
+        padding: 12px 15px;
+        border: 1px solid rgba(18, 62, 52, 0.16);
+        border-radius: 999px;
+        color: var(--green);
+        background: rgba(255, 254, 249, 0.92);
+        box-shadow: 0 12px 36px rgba(18, 62, 52, 0.1);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 750;
+      }
+
+      .tag-one {
+        top: 52px;
+        left: 3%;
+        transform: rotate(-5deg);
+      }
+
+      .tag-two {
+        right: -1%;
+        bottom: 79px;
+        transform: rotate(5deg);
+      }
+
+      .tag-three {
+        bottom: 38px;
+        left: 9%;
+        transform: rotate(-2deg);
+      }
+
+      .ticker {
+        overflow: hidden;
+        border-block: 1px solid var(--green);
+        color: var(--sand-2);
+        background: var(--green);
+      }
+
+      .ticker-track {
+        display: flex;
+        width: max-content;
+        animation: ticker 30s linear infinite;
+      }
+
+      .ticker-group {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 30px;
+        padding: 14px 15px;
+        white-space: nowrap;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.06em;
+      }
+
+      .ticker-group i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--sand);
+      }
+
+      @keyframes ticker {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      section {
+        padding: 115px 0;
+      }
+
+      .section-head {
+        display: grid;
+        margin-bottom: 54px;
+        grid-template-columns: 0.78fr 1.22fr;
+        align-items: end;
+        gap: 70px;
+      }
+
+      .section-kicker {
+        margin-bottom: 15px;
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin-bottom: 0;
+        font-size: clamp(38px, 5vw, 66px);
+        font-weight: 900;
+        letter-spacing: -0.055em;
+        line-height: 1.08;
+      }
+
+      .section-head p {
+        max-width: 670px;
+        margin-bottom: 0;
+        color: var(--ink-2);
+        font-size: 19px;
+        line-height: 1.75;
+      }
+
+      .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .problem-card {
+        position: relative;
+        min-height: 300px;
+        overflow: hidden;
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: rgba(251, 252, 248, 0.76);
+      }
+
+      .problem-card::after {
+        position: absolute;
+        right: -42px;
+        bottom: -64px;
+        width: 170px;
+        height: 170px;
+        content: "";
+        border: 22px solid rgba(18, 62, 52, 0.05);
+        border-radius: 50%;
+      }
+
+      .problem-number {
+        display: block;
+        margin-bottom: 62px;
+        color: var(--coral);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .problem-card h3 {
+        max-width: 280px;
+        margin-bottom: 14px;
+        font-size: 25px;
+        letter-spacing: -0.035em;
+        line-height: 1.25;
+      }
+
+      .problem-card p {
+        margin-bottom: 0;
+        color: var(--ink-2);
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .truth {
+        margin-top: 22px;
+        padding: 22px 26px;
+        border-left: 5px solid var(--green);
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        color: var(--green);
+        background: var(--sand-2);
+        font-size: clamp(18px, 2.5vw, 27px);
+        font-weight: 780;
+        letter-spacing: -0.025em;
+        line-height: 1.45;
+      }
+
+      .ink-section {
+        color: var(--white);
+        background: var(--green);
+      }
+
+      .ink-section .section-kicker {
+        color: var(--sand);
+      }
+
+      .ink-section .section-head p {
+        color: #c3d1cb;
+      }
+
+      .layer-stack {
+        position: relative;
+        display: grid;
+        gap: 13px;
+      }
+
+      .layer {
+        display: grid;
+        min-height: 145px;
+        padding: 28px 32px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.055);
+        grid-template-columns: 84px 1fr 1.1fr;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .layer-index {
+        color: var(--sand);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .layer h3 {
+        margin-bottom: 0;
+        font-size: 28px;
+        letter-spacing: -0.035em;
+      }
+
+      .layer h3 small {
+        display: block;
+        margin-top: 5px;
+        color: #9fbab0;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+      }
+
+      .layer p {
+        margin-bottom: 0;
+        color: #d2ded9;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .layer-featured {
+        color: var(--green);
+        background: var(--sand);
+      }
+
+      .layer-featured .layer-index,
+      .layer-featured p,
+      .layer-featured h3 small {
+        color: rgba(18, 62, 52, 0.72);
+      }
+
+      .flow-note {
+        display: grid;
+        margin-top: 36px;
+        grid-template-columns: 1fr auto 1fr auto 1fr;
+        align-items: center;
+        gap: 16px;
+        color: var(--sand-2);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .flow-note b {
+        display: grid;
+        min-height: 54px;
+        padding: 8px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        text-align: center;
+      }
+
+      .flow-note span {
+        color: var(--sand);
+        font-size: 18px;
+      }
+
+      .demo-shell {
+        display: grid;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--card);
+        box-shadow: var(--shadow);
+        grid-template-columns: 0.86fr 1.14fr;
+      }
+
+      .demo-controls {
+        padding: 38px;
+        border-right: 1px solid var(--line);
+      }
+
+      .demo-controls h3 {
+        margin-bottom: 9px;
+        font-size: 25px;
+        letter-spacing: -0.035em;
+      }
+
+      .demo-controls > p {
+        margin-bottom: 25px;
+        color: var(--ink-3);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .scenario-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .scenario {
+        display: grid;
+        width: 100%;
+        min-height: 72px;
+        padding: 13px 15px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        color: var(--ink);
+        background: var(--white);
+        cursor: pointer;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 16px;
+        text-align: left;
+        transition:
+          border-color 160ms ease,
+          transform 160ms ease,
+          background 160ms ease;
+      }
+
+      .scenario:hover {
+        transform: translateX(3px);
+        border-color: var(--green);
+      }
+
+      .scenario.active {
+        border-color: var(--green);
+        background: var(--sand-2);
+        box-shadow: inset 0 0 0 1px var(--green);
+      }
+
+      .scenario b {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+
+      .scenario small {
+        display: block;
+        color: var(--ink-3);
+        font-size: 12px;
+      }
+
+      .scenario strong {
+        font-family: var(--mono);
+        font-size: 15px;
+      }
+
+      .demo-screen {
+        display: flex;
+        min-height: 480px;
+        padding: 38px;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          linear-gradient(rgba(18, 62, 52, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(18, 62, 52, 0.035) 1px, transparent 1px),
+          #edf0ea;
+        background-size: 30px 30px;
+      }
+
+      .terminal-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--ink-3);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .terminal-top span:last-child {
+        padding: 5px 9px;
+        border-radius: 99px;
+        color: #126044;
+        background: #dff2e7;
+        font-weight: 800;
+      }
+
+      .request-card {
+        margin: 30px 0;
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(255, 254, 249, 0.92);
+        box-shadow: 0 16px 45px rgba(18, 62, 52, 0.08);
+      }
+
+      .request-label {
+        margin-bottom: 7px;
+        color: var(--ink-3);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+
+      .request-title {
+        margin-bottom: 18px;
+        font-size: 24px;
+        font-weight: 850;
+        letter-spacing: -0.035em;
+      }
+
+      .request-meta {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+      }
+
+      .request-meta div {
+        padding: 11px 12px;
+        border-radius: 10px;
+        background: var(--paper);
+      }
+
+      .request-meta small {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--ink-3);
+        font-size: 10px;
+      }
+
+      .request-meta b {
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .decision-box {
+        padding: 24px;
+        border-radius: 19px;
+        color: var(--white);
+        background: var(--green);
+      }
+
+      .decision-box .request-label {
+        color: #adc4ba;
+      }
+
+      .verdict-line {
+        display: flex;
+        margin-bottom: 14px;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .verdict-icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border-radius: 14px;
+        color: var(--green);
+        background: var(--sand);
+        font-size: 20px;
+        font-weight: 900;
+      }
+
+      .verdict {
+        font-family: var(--mono);
+        font-size: 27px;
+        font-weight: 850;
+        letter-spacing: -0.04em;
+      }
+
+      .reason {
+        margin: 0 0 17px;
+        color: #d5e0dc;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .signer-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        color: #b9cbc4;
+        font-family: var(--mono);
+        font-size: 10px;
+      }
+
+      .signer-line strong {
+        color: var(--sand);
+      }
+
+      .package-board {
+        display: grid;
+        grid-template-columns: 0.72fr 1.28fr;
+        align-items: stretch;
+        gap: 18px;
+      }
+
+      .name-vault {
+        position: relative;
+        display: flex;
+        min-height: 470px;
+        overflow: hidden;
+        padding: 34px;
+        border-radius: var(--radius-lg);
+        flex-direction: column;
+        justify-content: space-between;
+        color: var(--white);
+        background: var(--green);
+      }
+
+      .name-vault::before {
+        position: absolute;
+        top: -90px;
+        right: -110px;
+        width: 330px;
+        height: 330px;
+        content: "";
+        border: 56px solid rgba(255, 255, 255, 0.045);
+        border-radius: 50%;
+      }
+
+      .vault-label {
+        color: var(--sand);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+      }
+
+      .name-title {
+        position: relative;
+        z-index: 1;
+        font-size: clamp(43px, 5vw, 68px);
+        font-weight: 900;
+        letter-spacing: -0.065em;
+      }
+
+      .name-title small {
+        display: block;
+        margin-top: 7px;
+        color: #b7ccc3;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+      }
+
+      .name-owner {
+        position: relative;
+        z-index: 1;
+        padding: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .name-owner span {
+        display: block;
+        margin-bottom: 4px;
+        color: #a9c0b6;
+        font-size: 10px;
+      }
+
+      .name-owner b {
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .circuit-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .circuit-card {
+        position: relative;
+        min-height: 225px;
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--card);
+      }
+
+      .circuit-card::after {
+        position: absolute;
+        right: 20px;
+        bottom: 19px;
+        width: 38px;
+        height: 38px;
+        content: "";
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, var(--green) 2px, transparent 2.5px) 0 0 / 8px 8px;
+        opacity: 0.55;
+      }
+
+      .circuit-card .tiny {
+        display: inline-flex;
+        margin-bottom: 29px;
+        padding: 5px 8px;
+        border-radius: 99px;
+        color: var(--green);
+        background: var(--sand-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        font-weight: 800;
+      }
+
+      .circuit-card h3 {
+        margin-bottom: 10px;
+        font-size: 21px;
+        letter-spacing: -0.035em;
+      }
+
+      .circuit-card p {
+        max-width: 240px;
+        margin-bottom: 0;
+        color: var(--ink-2);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .transfer-note {
+        display: flex;
+        margin-top: 16px;
+        padding: 17px 20px;
+        border: 1px dashed var(--green);
+        border-radius: 14px;
+        align-items: center;
+        gap: 12px;
+        color: var(--green);
+        background: rgba(216, 196, 143, 0.24);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .transfer-note b {
+        font-family: var(--mono);
+      }
+
+      .value-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 13px;
+      }
+
+      .value-card {
+        min-height: 255px;
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(251, 252, 248, 0.72);
+      }
+
+      .value-icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 42px;
+        place-items: center;
+        border-radius: 14px;
+        color: var(--sand-2);
+        background: var(--green);
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 850;
+      }
+
+      .value-card h3 {
+        margin-bottom: 9px;
+        font-size: 19px;
+        letter-spacing: -0.025em;
+      }
+
+      .value-card p {
+        margin-bottom: 0;
+        color: var(--ink-2);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .use-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 13px;
+      }
+
+      .use-card {
+        position: relative;
+        min-height: 225px;
+        overflow: hidden;
+        padding: 27px;
+        border-radius: 20px;
+        color: var(--white);
+        background: var(--green);
+      }
+
+      .use-card:nth-child(1),
+      .use-card:nth-child(4) {
+        grid-column: span 7;
+      }
+
+      .use-card:nth-child(2),
+      .use-card:nth-child(3) {
+        grid-column: span 5;
+      }
+
+      .use-card:nth-child(2) {
+        color: var(--green);
+        background: var(--sand);
+      }
+
+      .use-card:nth-child(3) {
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+      }
+
+      .use-card:nth-child(3) p {
+        color: var(--ink-2);
+      }
+
+      .use-card small {
+        display: block;
+        margin-bottom: 55px;
+        color: inherit;
+        opacity: 0.68;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+
+      .use-card h3 {
+        margin-bottom: 11px;
+        font-size: 25px;
+        letter-spacing: -0.035em;
+      }
+
+      .use-card p {
+        max-width: 520px;
+        margin-bottom: 0;
+        color: #d3dfda;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .market-callout {
+        display: grid;
+        margin-top: 18px;
+        padding: 38px;
+        border: 1px solid var(--green);
+        border-radius: var(--radius-lg);
+        background: var(--sand-2);
+        grid-template-columns: 1fr 1.3fr;
+        align-items: center;
+        gap: 50px;
+      }
+
+      .market-number {
+        color: var(--green);
+        font-size: clamp(48px, 7vw, 88px);
+        font-weight: 900;
+        letter-spacing: -0.07em;
+        line-height: 1;
+      }
+
+      .market-number small {
+        display: block;
+        margin-top: 10px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 650;
+        letter-spacing: 0.04em;
+      }
+
+      .market-callout p {
+        margin-bottom: 0;
+        color: var(--green);
+        font-size: 19px;
+        font-weight: 650;
+        line-height: 1.7;
+      }
+
+      .business-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 13px;
+      }
+
+      .business-card {
+        padding: 27px;
+        border-top: 3px solid var(--green);
+        color: var(--white);
+        background: #1c2b26;
+      }
+
+      .business-card:nth-child(even) {
+        color: var(--ink);
+        background: var(--card);
+        border-top-color: var(--sand);
+      }
+
+      .business-card .idx {
+        display: block;
+        margin-bottom: 40px;
+        color: var(--sand);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .business-card:nth-child(even) .idx {
+        color: var(--coral);
+      }
+
+      .business-card h3 {
+        margin-bottom: 9px;
+        font-size: 20px;
+      }
+
+      .business-card p {
+        margin-bottom: 0;
+        color: #bdcbc5;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .business-card:nth-child(even) p {
+        color: var(--ink-2);
+      }
+
+      .vision-section {
+        position: relative;
+        overflow: hidden;
+        margin: 60px 0;
+        padding: 88px clamp(26px, 5vw, 66px);
+        border-radius: 36px;
+        color: var(--white);
+        background:
+          radial-gradient(circle at 82% 16%, rgba(216, 196, 143, 0.17), transparent 28rem),
+          #10241e;
+      }
+
+      .vision-section::before {
+        position: absolute;
+        top: -240px;
+        right: -180px;
+        width: 720px;
+        height: 720px;
+        content: "";
+        border: 100px solid rgba(255, 255, 255, 0.025);
+        border-radius: 50%;
+      }
+
+      .vision-section .wrap {
+        position: relative;
+        z-index: 1;
+      }
+
+      .vision-section .section-kicker {
+        color: var(--sand);
+      }
+
+      .vision-section .section-head p {
+        color: #c2d2cb;
+      }
+
+      .vision-thesis {
+        max-width: 1020px;
+        margin: 0 0 52px;
+        color: var(--sand-2);
+        font-size: clamp(38px, 6vw, 78px);
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        line-height: 1.12;
+      }
+
+      .vision-thesis span {
+        color: #8fa99e;
+      }
+
+      .wedge-grid {
+        display: grid;
+        margin-bottom: 48px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .wedge-card {
+        min-height: 275px;
+        padding: 27px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.045);
+      }
+
+      .wedge-card.featured {
+        color: var(--green);
+        background: var(--sand);
+      }
+
+      .wedge-label {
+        display: flex;
+        margin-bottom: 58px;
+        align-items: center;
+        justify-content: space-between;
+        color: #9fb8ae;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+      }
+
+      .wedge-card.featured .wedge-label {
+        color: rgba(18, 62, 52, 0.65);
+      }
+
+      .wedge-card h3 {
+        margin-bottom: 13px;
+        font-size: 27px;
+        letter-spacing: -0.04em;
+      }
+
+      .wedge-card p {
+        margin-bottom: 0;
+        color: #c7d4cf;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .wedge-card.featured p {
+        color: rgba(18, 62, 52, 0.76);
+      }
+
+      .end-state {
+        display: grid;
+        padding: clamp(30px, 4vw, 52px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 26px;
+        background: rgba(0, 0, 0, 0.16);
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 58px;
+      }
+
+      .end-state h3 {
+        margin-bottom: 18px;
+        color: var(--sand-2);
+        font-size: clamp(31px, 4vw, 48px);
+        letter-spacing: -0.05em;
+        line-height: 1.15;
+      }
+
+      .end-state > div > p {
+        margin-bottom: 0;
+        color: #b9cbc4;
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .end-state-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+      }
+
+      .end-state-item {
+        min-height: 118px;
+        padding: 17px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.045);
+      }
+
+      .end-state-item small {
+        display: block;
+        margin-bottom: 17px;
+        color: var(--sand);
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.08em;
+      }
+
+      .end-state-item b {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 13px;
+      }
+
+      .why-card {
+        min-height: 300px;
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        background: var(--card);
+      }
+
+      .why-card .index {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        margin-bottom: 50px;
+        place-items: center;
+        border-radius: 10px;
+        color: var(--sand-2);
+        background: var(--green);
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .why-card h3 {
+        margin-bottom: 10px;
+        font-size: 20px;
+        letter-spacing: -0.03em;
+      }
+
+      .why-card p {
+        margin-bottom: 0;
+        color: var(--ink-2);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .flywheel {
+        display: grid;
+        margin-top: 18px;
+        padding: 35px;
+        border-radius: 24px;
+        color: var(--white);
+        background: var(--green);
+        grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .flywheel-step {
+        min-height: 92px;
+        display: grid;
+        padding: 13px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 14px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 750;
+        line-height: 1.5;
+      }
+
+      .flywheel-step:nth-of-type(3),
+      .flywheel-step:nth-of-type(7) {
+        color: var(--green);
+        background: var(--sand);
+      }
+
+      .flywheel-arrow {
+        color: var(--sand);
+        font-size: 20px;
+      }
+
+      .bull-economics {
+        display: grid;
+        margin-top: 20px;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 14px;
+      }
+
+      .economics-panel {
+        padding: 32px;
+        border: 1px solid var(--green);
+        border-radius: 22px;
+        color: var(--white);
+        background: var(--green);
+      }
+
+      .economics-panel h3,
+      .evidence-panel h3 {
+        margin-bottom: 23px;
+        font-size: 23px;
+        letter-spacing: -0.03em;
+      }
+
+      .economics-panel h3 {
+        margin-bottom: 32px;
+        color: var(--sand-2);
+      }
+
+      .equation {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 13px;
+        font-family: var(--mono);
+      }
+
+      .equation-item {
+        min-width: 112px;
+        padding: 15px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.17);
+        border-radius: 13px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .equation-item b {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--sand);
+        font-size: 21px;
+      }
+
+      .equation-item small {
+        color: #afc5bb;
+        font-size: 9px;
+        line-height: 1.4;
+      }
+
+      .equation-symbol {
+        color: var(--sand);
+        font-size: 19px;
+      }
+
+      .economics-result {
+        min-width: 168px;
+        padding: 17px;
+        border-radius: 13px;
+        color: var(--green);
+        background: var(--sand);
+        text-align: center;
+      }
+
+      .economics-result b {
+        display: block;
+        font-size: 27px;
+        letter-spacing: -0.04em;
+      }
+
+      .economics-result small {
+        font-size: 9px;
+      }
+
+      .economics-note {
+        margin: 20px 0 0;
+        color: #aac0b6;
+        font-size: 11px;
+        line-height: 1.65;
+      }
+
+      .evidence-panel {
+        padding: 32px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--sand-2);
+      }
+
+      .evidence-panel h3 {
+        color: var(--green);
+      }
+
+      .evidence-list {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        gap: 12px;
+        list-style: none;
+      }
+
+      .evidence-list li {
+        display: grid;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(18, 62, 52, 0.15);
+        grid-template-columns: 22px 1fr auto;
+        align-items: start;
+        gap: 9px;
+        color: var(--green);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .evidence-list li:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .evidence-list li::before {
+        content: "✓";
+        font-weight: 900;
+      }
+
+      .evidence-list li b {
+        font-family: var(--mono);
+        font-size: 10px;
+        white-space: nowrap;
+      }
+
+      .confidence-strip {
+        display: grid;
+        margin-top: 18px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .confidence-item {
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .confidence-item b {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--sand);
+        font-size: 27px;
+        letter-spacing: -0.04em;
+      }
+
+      .confidence-item span {
+        color: #afc3ba;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .phase {
+        position: relative;
+        min-height: 390px;
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--card);
+      }
+
+      .phase::before {
+        position: absolute;
+        top: 0;
+        right: 30px;
+        left: 30px;
+        height: 4px;
+        content: "";
+        border-radius: 0 0 5px 5px;
+        background: var(--line);
+      }
+
+      .phase.current::before {
+        background: #2ba76f;
+      }
+
+      .phase-label {
+        display: inline-flex;
+        margin-bottom: 55px;
+        padding: 6px 9px;
+        border-radius: 99px;
+        color: var(--green);
+        background: var(--sand-2);
+        font-family: var(--mono);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+      }
+
+      .phase.current .phase-label {
+        color: #126044;
+        background: #dff2e7;
+      }
+
+      .phase h3 {
+        margin-bottom: 14px;
+        font-size: 25px;
+        letter-spacing: -0.035em;
+      }
+
+      .phase p {
+        margin-bottom: 21px;
+        color: var(--ink-2);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .phase ul {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        gap: 10px;
+        list-style: none;
+      }
+
+      .phase li {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        color: var(--ink-2);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .phase li::before {
+        display: block;
+        width: 6px;
+        height: 6px;
+        flex: 0 0 auto;
+        margin-top: 7px;
+        content: "";
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      .proof-strip {
+        display: grid;
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(251, 252, 248, 0.8);
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .proof-strip p {
+        margin-bottom: 0;
+        color: var(--ink-2);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .proof-strip p strong {
+        color: var(--green);
+      }
+
+      .proof-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .proof-links a {
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        text-decoration: none;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .final-cta {
+        padding: 0 0 100px;
+      }
+
+      .cta-panel {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(42px, 7vw, 88px);
+        border-radius: 36px;
+        color: var(--white);
+        background: var(--green);
+      }
+
+      .cta-panel::after {
+        position: absolute;
+        top: -130px;
+        right: -80px;
+        width: 490px;
+        height: 490px;
+        content: "";
+        border: 72px solid rgba(255, 255, 255, 0.045);
+        border-radius: 50%;
+      }
+
+      .cta-panel > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .cta-panel h2 {
+        max-width: 800px;
+        margin-bottom: 24px;
+        color: var(--sand-2);
+      }
+
+      .cta-panel p {
+        max-width: 700px;
+        margin-bottom: 34px;
+        color: #c6d6d0;
+        font-size: 18px;
+        line-height: 1.75;
+      }
+
+      .cta-panel .button-primary {
+        color: var(--green);
+        border-color: var(--sand);
+        background: var(--sand);
+      }
+
+      .cta-panel .button-secondary {
+        color: var(--white);
+        border-color: rgba(255, 255, 255, 0.35);
+        background: transparent;
+      }
+
+      footer {
+        padding: 30px 0 45px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-3);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 30px;
+      }
+
+      .footer-inner p {
+        max-width: 760px;
+        margin-bottom: 0;
+      }
+
+      .footer-brand {
+        flex: 0 0 auto;
+        color: var(--green);
+        font-weight: 850;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .motion .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 650ms ease,
+          transform 650ms ease;
+      }
+
+      .motion .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+        margin: -1px;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          min-height: auto;
+          padding-top: 62px;
+          grid-template-columns: 1fr;
+        }
+
+        .hero-visual {
+          overflow: clip;
+          min-height: 540px;
+        }
+
+        .section-head,
+        .demo-shell,
+        .package-board,
+        .market-callout {
+          grid-template-columns: 1fr;
+        }
+
+        .section-head {
+          gap: 24px;
+        }
+
+        .problem-grid,
+        .roadmap {
+          grid-template-columns: 1fr;
+        }
+
+        .problem-card {
+          min-height: 240px;
+        }
+
+        .problem-number {
+          margin-bottom: 42px;
+        }
+
+        .layer {
+          grid-template-columns: 62px 0.8fr 1.2fr;
+        }
+
+        .demo-controls {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .value-grid,
+        .business-grid,
+        .why-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .wedge-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .vision-section {
+          margin: 36px 0;
+          padding-block: 66px;
+        }
+
+        .end-state,
+        .bull-economics {
+          grid-template-columns: 1fr;
+        }
+
+        .flywheel {
+          grid-template-columns: 1fr;
+          justify-items: stretch;
+        }
+
+        .flywheel-arrow {
+          transform: rotate(90deg);
+          text-align: center;
+        }
+
+        .confidence-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .use-card:nth-child(n) {
+          grid-column: span 6;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .wrap {
+          width: min(100% - 28px, 1180px);
+        }
+
+        .nav-links a:not(.nav-cta) {
+          display: none;
+        }
+
+        .hero {
+          padding: 54px 0;
+          gap: 24px;
+        }
+
+        h1 {
+          font-size: clamp(49px, 15vw, 76px);
+        }
+
+        .hero-visual {
+          min-height: 500px;
+        }
+
+        .system-card {
+          width: 94%;
+          padding: 16px;
+        }
+
+        .floating-tag {
+          display: none;
+        }
+
+        section {
+          padding: 82px 0;
+        }
+
+        .section-head {
+          margin-bottom: 36px;
+        }
+
+        .problem-grid,
+        .value-grid,
+        .business-grid,
+        .wedge-grid,
+        .why-grid,
+        .confidence-strip,
+        .circuit-list,
+        .roadmap {
+          grid-template-columns: 1fr;
+        }
+
+        .truth {
+          padding: 20px;
+        }
+
+        .layer {
+          min-height: auto;
+          padding: 24px;
+          grid-template-columns: 46px 1fr;
+          gap: 14px;
+        }
+
+        .layer p {
+          grid-column: 2;
+        }
+
+        .flow-note {
+          grid-template-columns: 1fr;
+        }
+
+        .flow-note span {
+          transform: rotate(90deg);
+          text-align: center;
+        }
+
+        .demo-controls,
+        .demo-screen {
+          padding: 24px;
+        }
+
+        .demo-screen {
+          min-height: 510px;
+        }
+
+        .request-meta {
+          grid-template-columns: 1fr;
+        }
+
+        .name-vault {
+          min-height: 390px;
+        }
+
+        .use-card:nth-child(n) {
+          grid-column: span 12;
+        }
+
+        .market-callout {
+          padding: 28px;
+          gap: 24px;
+        }
+
+        .proof-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .end-state-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .proof-links {
+          justify-content: flex-start;
+        }
+
+        .footer-inner {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .ticker-track {
+          animation: none;
+        }
+
+        .button,
+        .scenario {
+          transition: none;
+        }
+      }
+
+      @media print {
+        .nav,
+        .hero-actions,
+        .demo-controls,
+        .ticker {
+          display: none;
+        }
+
+        body {
+          background: white;
+        }
+
+        section {
+          padding: 42px 0;
+          break-inside: avoid;
+        }
+
+        .hero {
+          min-height: auto;
+          padding: 30px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top" aria-label="TapeID 首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>TapeID</span>
+        </a>
+        <nav class="nav-links" aria-label="页面导航">
+          <a href="#problem">问题</a>
+          <a href="#product">产品</a>
+          <a href="#package">Circuit NFT</a>
+          <a href="#market">市场</a>
+          <a href="#vision">愿景</a>
+          <a href="#roadmap">路线</a>
+          <a class="nav-cta" href="https://tapeid.xyz/packages">进入测试</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap">
+        <section class="hero" aria-labelledby="hero-title">
+          <div>
+            <div class="eyebrow">
+              <span class="pulse" aria-hidden="true"></span>
+              Agentic Wallet 的可执行权限层
+            </div>
+            <h1 id="hero-title">
+              钱包给 AI 一双手。
+              <span>TapeID 给它底线。</span>
+            </h1>
+            <p class="hero-lede">
+              Agent ID 回答“它是谁”。TapeID 回答更关键的问题：
+              <strong>它能做什么、不能做什么，以及做完拿什么证明。</strong>
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://tapeid.xyz/packages">领一个名字，试试电路</a>
+              <a class="button button-secondary" href="#product">看它怎么工作</a>
+            </div>
+            <div class="hero-facts" aria-label="产品要点">
+              <span><b>01</b> 一个名字</span>
+              <span><b>02</b> 多张规则电路</span>
+              <span><b>03</b> allow / ask / deny</span>
+              <span><b>04</b> 整包原子转让</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="TapeID 在 AI 决策链路中的位置">
+            <div class="orbit" aria-hidden="true"></div>
+            <div class="floating-tag tag-one">LLM 可以自由思考</div>
+            <div class="floating-tag tag-two">签名之前必须过规则</div>
+            <div class="floating-tag tag-three">规则和证据可以带走</div>
+
+            <div class="system-card">
+              <div class="system-top">
+                <span>AGENT ACTION PIPELINE</span>
+                <span class="system-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+              <div class="agent-node">
+                <span class="agent-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M9 10.5c0-3.6 2.9-6.5 6.5-6.5S22 6.9 22 10.5v5c0 3.6-2.9 6.5-6.5 6.5S9 19.1 9 15.5v-5Z" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M11 13h3m4 0h3M10 25.5c1.6-2 3.5-3 6-3s4.4 1 6 3M16 17v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    <circle cx="12.4" cy="13" r="1" fill="currentColor"/>
+                    <circle cx="19.6" cy="13" r="1" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span>
+                  <small>THE AGENT PROPOSES</small>
+                  <strong>“帮我付款 60 USDT”</strong>
+                </span>
+              </div>
+              <div class="system-connector" aria-hidden="true"></div>
+              <div class="policy-stack">
+                <div class="policy-row">
+                  <span class="num">01</span>
+                  <span>
+                    <b>预算电路</b>
+                    <small>今天只剩 70 USDT</small>
+                  </span>
+                  <span class="decision allow">PASS</span>
+                </div>
+                <div class="policy-row">
+                  <span class="num">02</span>
+                  <span>
+                    <b>收款方电路</b>
+                    <small>这是第一次出现的地址</small>
+                  </span>
+                  <span class="decision ask">ASK</span>
+                </div>
+                <div class="policy-row">
+                  <span class="num">03</span>
+                  <span>
+                    <b>签名器</b>
+                    <small>只执行被批准的决策</small>
+                  </span>
+                  <span class="decision deny">HOLD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="ticker" aria-label="TapeID 产品原则">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>AGENT ID = 它是谁</span><i></i>
+            <span>TAPEID = 它能做什么</span><i></i>
+            <span>RULE = 为什么放行</span><i></i>
+            <span>PROOF = 做完怎么证明</span><i></i>
+            <span>OWNERSHIP = 规则属于谁</span><i></i>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span>AGENT ID = 它是谁</span><i></i>
+            <span>TAPEID = 它能做什么</span><i></i>
+            <span>RULE = 为什么放行</span><i></i>
+            <span>PROOF = 做完怎么证明</span><i></i>
+            <span>OWNERSHIP = 规则属于谁</span><i></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <section id="problem">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">01 / The gap</div>
+              <h2>AI 越来越会行动，但没人替它守住边界。</h2>
+            </div>
+            <p>
+              Agent 可以自动交易、调用 API、付款、发内容。问题是，大模型会变、提示词会变、
+              平台也会更新。你很难证明它今天遵守的规则，和昨天、以及测试时完全一样。
+            </p>
+          </div>
+
+          <div class="problem-grid reveal">
+            <article class="problem-card">
+              <span class="problem-number">PROBLEM 01</span>
+              <h3>它为什么做这个决定？</h3>
+              <p>只看到结果，看不到规则。对话解释可以编，代码公开也不等于线上运行的就是那一版。</p>
+            </article>
+            <article class="problem-card">
+              <span class="problem-number">PROBLEM 02</span>
+              <h3>换一次提示词，底线会不会变？</h3>
+              <p>预算、白名单、审批、禁用动作如果只写在一句 prompt 里，它们就不是规则，只是建议。</p>
+            </article>
+            <article class="problem-card">
+              <span class="problem-number">PROBLEM 03</span>
+              <h3>账号被封，规则能不能带走？</h3>
+              <p>用户投入时间配置的身份、权限和历史，如果不属于用户，就无法转让、组合或长期积累。</p>
+            </article>
+          </div>
+          <div class="truth reveal">
+            真正缺的不是一个更聪明的大脑，而是一层不会跟着模型漂移的
+            <strong>行为底线</strong>。
+          </div>
+        </section>
+      </div>
+
+      <section class="ink-section" id="product">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">02 / The product</div>
+              <h2>把“会思考”和“能行动”拆开。</h2>
+            </div>
+            <p>
+              上层保留大模型的理解与表达；下层用固定的电路做预算、权限、风控和禁止动作。
+              即使模型被换掉，底层底线也不会悄悄漂移。
+            </p>
+          </div>
+
+          <div class="layer-stack reveal">
+            <article class="layer">
+              <span class="layer-index">LAYER 01</span>
+              <h3>大脑 <small>COGNITION</small></h3>
+              <p>大语言模型理解玩家、生成对话、制定长期目标。它可以很灵活，也可以很会表达。</p>
+            </article>
+            <article class="layer layer-featured">
+              <span class="layer-index">LAYER 02</span>
+              <h3>TapeID <small>POLICY &amp; PROOF</small></h3>
+              <p>Circuit NFT 决定预算、收款人、API、冷却、禁用动作和审批条件；每次决策留下可复核的证据。</p>
+            </article>
+            <article class="layer">
+              <span class="layer-index">LAYER 03</span>
+              <h3>手 <small>EXECUTION</small></h3>
+              <p>Agentic Wallet 和签名器只执行被批准的请求。模型不能绕过规则直接动钱。</p>
+            </article>
+          </div>
+
+          <div class="flow-note reveal" aria-label="一次 Agent 操作的流程">
+            <b>大模型<br />提出动作</b>
+            <span aria-hidden="true">→</span>
+            <b>TapeID<br />判断 allow / ask / deny</b>
+            <span aria-hidden="true">→</span>
+            <b>钱包签名器<br />只执行允许的动作</b>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section aria-labelledby="demo-title">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">03 / Try the idea</div>
+              <h2 id="demo-title">点一下，看看规则如何拦住 AI。</h2>
+            </div>
+            <p>
+              这是一个简化的消费守卫：每天预算 100 USDT，已花 30，剩 70。
+              熟悉收款方可以自动放行；陌生收款方需要人确认；超预算直接拒绝。
+            </p>
+          </div>
+
+          <div class="demo-shell reveal">
+            <div class="demo-controls">
+              <h3>选择一笔 Agent 请求</h3>
+              <p>在真实产品里，这些判断由电路完成，结果交给签名器执行。</p>
+              <div class="scenario-list" role="group" aria-label="决策演示场景">
+                <button class="scenario active" type="button" data-amount="20" data-known="true">
+                  <span>
+                    <b>熟悉商户</b>
+                    <small>白名单里的 API 服务商</small>
+                  </span>
+                  <strong>$20</strong>
+                </button>
+                <button class="scenario" type="button" data-amount="60" data-known="false">
+                  <span>
+                    <b>陌生地址</b>
+                    <small>第一次出现的收款方</small>
+                  </span>
+                  <strong>$60</strong>
+                </button>
+                <button class="scenario" type="button" data-amount="150" data-known="false">
+                  <span>
+                    <b>大额付款</b>
+                    <small>超过今天剩余额度</small>
+                  </span>
+                  <strong>$150</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="demo-screen">
+              <div class="terminal-top">
+                <span>tapeid://policy-evaluate</span>
+                <span>TESTNET DEMO</span>
+              </div>
+
+              <div class="request-card">
+                <div class="request-label">AGENT REQUEST</div>
+                <div class="request-title" id="request-title">向熟悉商户付款 20 USDT</div>
+                <div class="request-meta">
+                  <div>
+                    <small>今日剩余额度</small>
+                    <b id="remaining">70 USDT</b>
+                  </div>
+                  <div>
+                    <small>收款方状态</small>
+                    <b id="payee-state">已白名单</b>
+                  </div>
+                </div>
+              </div>
+
+              <div class="decision-box" aria-live="polite">
+                <div class="request-label">TAPEID DECISION</div>
+                <div class="verdict-line">
+                  <span class="verdict-icon" id="verdict-icon" aria-hidden="true">✓</span>
+                  <span class="verdict" id="verdict">ALLOW</span>
+                </div>
+                <p class="reason" id="decision-reason">
+                  金额在今日剩余额度内，且收款方在白名单中。签名器可以继续。
+                </p>
+                <div class="signer-line">
+                  <span>SIGNER ACTION</span>
+                  <strong id="signer-action">EXECUTE</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="package">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">04 / What you own</div>
+              <h2>一个名字，是一整包 AI 权限。</h2>
+            </div>
+            <p>
+              用户不是买一张孤立的图片。他买到的是一个人能读懂的名字，
+              以及挂在这个名字下面的多张不可变规则电路。名字和电路可以作为一个整体转让。
+            </p>
+          </div>
+
+          <div class="package-board reveal">
+            <article class="name-vault">
+              <div>
+                <div class="vault-label">IDENTITY PACKAGE</div>
+                <div class="name-title">
+                  atlas.tapeid.eth
+                  <small>ONE HUMAN-READABLE ENS NAME</small>
+                </div>
+              </div>
+              <div class="name-owner">
+                <span>当前所有者 / RESOLVES TO</span>
+                <b>0x0870…437c</b>
+              </div>
+            </article>
+
+            <div>
+              <div class="circuit-list">
+                <article class="circuit-card">
+                  <span class="tiny">PAYMENT</span>
+                  <h3>花钱规则</h3>
+                  <p>单次上限、每日预算、白名单、未知收款方审批。</p>
+                </article>
+                <article class="circuit-card">
+                  <span class="tiny">ACCESS</span>
+                  <h3>API 权限</h3>
+                  <p>能调用哪些服务、频率多高、什么时候必须停下来问人。</p>
+                </article>
+                <article class="circuit-card">
+                  <span class="tiny">TRADING</span>
+                  <h3>交易风控</h3>
+                  <p>仓位、滑点、资产范围和冷却时间，不跟着 prompt 漂移。</p>
+                </article>
+                <article class="circuit-card">
+                  <span class="tiny">GAME</span>
+                  <h3>游戏行为</h3>
+                  <p>攻击、逃跑、资源分配和禁止动作，可以复现、比较与组合。</p>
+                </article>
+              </div>
+              <div class="transfer-note">
+                <span aria-hidden="true">↔</span>
+                <span><b>ATOMIC TRANSFER</b> · 卖名字时，所有规则电路一起转走</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">05 / Why an NFT</div>
+              <h2>不是所有规则都要上链。只有“所有权”和“底线”需要。</h2>
+            </div>
+            <p>
+              预算数字和收款人名单可以更新，用签名卡片表达；固定逻辑进入不可变电路；
+              链上保存版本、承诺和证据锚点。这样既保留速度，也能长期验证。
+            </p>
+          </div>
+
+          <div class="value-grid reveal">
+            <article class="value-card">
+              <span class="value-icon">01</span>
+              <h3>不会被平台悄悄改</h3>
+              <p>电路字节和版本可以被任何人检查，规则逻辑不会因为后台发版突然变化。</p>
+            </article>
+            <article class="value-card">
+              <span class="value-icon">02</span>
+              <h3>属于用户</h3>
+              <p>账号不在了，名字、规则包和控制权仍然可以在用户自己的钱包里。</p>
+            </article>
+            <article class="value-card">
+              <span class="value-icon">03</span>
+              <h3>可以组合</h3>
+              <p>消费、API、风控和游戏规则可以像积木一样挂到同一个身份下面。</p>
+            </article>
+            <article class="value-card">
+              <span class="value-icon">04</span>
+              <h3>可以作为完整资产转让</h3>
+              <p>市场交易的不是一张孤立 NFT，而是名字、规则和控制权一起转移。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="market">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">06 / Where it lands</div>
+              <h2>先解决一个足够疼的问题，再长成权限网络。</h2>
+            </div>
+            <p>
+              最容易理解、最容易付费的第一刀是“AI 花钱失控”。
+              之后同一套机制可以进入 API、交易、游戏、任务验收和企业审批。
+            </p>
+          </div>
+
+          <div class="use-grid reveal">
+            <article class="use-card">
+              <small>PERSONAL AGENT</small>
+              <h3>个人 Agent 钱包</h3>
+              <p>给 AI 一张有额度的消费卡：每天最多花多少、只能付给谁、什么必须问主人。</p>
+            </article>
+            <article class="use-card">
+              <small>AGENT COMMERCE</small>
+              <h3>Agent 之间做生意</h3>
+              <p>任务验收、托管、退款、争议冻结。付款条件在开始工作前就固定下来。</p>
+            </article>
+            <article class="use-card">
+              <small>GAMES &amp; NPC</small>
+              <h3>可验证的游戏行为</h3>
+              <p>NPC 的仇恨、冷却、攻击和资源分配可以被完整测试、复现和拥有。</p>
+            </article>
+            <article class="use-card">
+              <small>TEAMS &amp; ENTERPRISE</small>
+              <h3>组织权限包</h3>
+              <p>不同 Agent 获得不同权限；审批、预算、禁止动作和审计证据一起交付。</p>
+            </article>
+          </div>
+
+          <div class="market-callout reveal">
+            <div class="market-number">
+              100,000
+              <small>AGENT IDS ≠ 100,000 NFT SALES</small>
+            </div>
+            <p>
+              十万个 Agent ID 不代表十万张 NFT 必然售出；它代表十万次以上的权限配置、
+              审批、风控和证据需求。TapeID 不需要从“所有 Agent”收钱，
+              只要成为其中高频、关键、可验证的一层。
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">07 / Business</div>
+              <h2>不靠把整个市场都算进 TAM 来讲故事。</h2>
+            </div>
+            <p>
+              先卖可以直接用的规则包，再从交易、认证和企业集成中增加收入。
+              API 计费和创作者分润是后续模块，不把它包装成已经发生的收入。
+            </p>
+          </div>
+
+          <div class="business-grid reveal">
+            <article class="business-card">
+              <span class="idx">01 / MINT</span>
+              <h3>规则包发行</h3>
+              <p>用户选择一个名字和多张电路，一次原子交易完成购买和铸造。</p>
+            </article>
+            <article class="business-card">
+              <span class="idx">02 / MARKET</span>
+              <h3>整包二级市场</h3>
+              <p>名字、规则和历史一起转让。市场费来自真正发生的资产交易。</p>
+            </article>
+            <article class="business-card">
+              <span class="idx">03 / CERTIFY</span>
+              <h3>认证与模板</h3>
+              <p>经过验证的消费守卫、交易风控和行业规则包可以成为可复用产品。</p>
+            </article>
+            <article class="business-card">
+              <span class="idx">04 / API</span>
+              <h3>企业接入</h3>
+              <p>为游戏、钱包和 Agent 平台提供规则评估、证据查询与审计接口。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="vision" class="vision-section">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">08 / The bull case</div>
+              <h2>Agent 会拥有钱包。但钱包之前，必须有一道所有人都能相信的边界。</h2>
+            </div>
+            <p>
+              当智能变得便宜，可信执行会变得昂贵。未来稀缺的不是更多回答，
+              而是每一次不可逆行动发生前的授权、控制与证据。
+            </p>
+          </div>
+
+          <p class="vision-thesis reveal">
+            我们的目标不是做另一个 AI 应用。<br />
+            <span>是成为每一个 Agent 意图和真实资产之间，那个不可绕过的权限层。</span>
+          </p>
+
+          <div class="wedge-grid reveal">
+            <article class="wedge-card">
+              <div class="wedge-label">
+                <span>WEDGE</span>
+                <span>WHAT WE SELL FIRST</span>
+              </div>
+              <h3>一张 AI 消费卡</h3>
+              <p>
+                从最高频、最痛的“Agent 乱花钱”切入。用户第一次拥有可读、可验证、
+                真正属于自己的预算和白名单，而不是一段可能漂移的 prompt。
+              </p>
+            </article>
+            <article class="wedge-card featured">
+              <div class="wedge-label">
+                <span>PLATFORM</span>
+                <span>WHERE THE VALUE COMPOUNDS</span>
+              </div>
+              <h3>一整套身份与规则包</h3>
+              <p>
+                同一个名字挂载消费、API、交易、游戏和企业审批。规则能被组合、更新版本，
+                并作为完整资产转让，使用越久，身份越值钱。
+              </p>
+            </article>
+            <article class="wedge-card">
+              <div class="wedge-label">
+                <span>PROTOCOL</span>
+                <span>WHAT IT CAN BECOME</span>
+              </div>
+              <h3>Agent 权限的公共标准</h3>
+              <p>
+                当钱包、游戏和 Agent 框架都读取同一套身份、规则和证据格式，
+                TapeID 就不只是一个产品，而是机器行为之间共同遵守的一层协议。
+              </p>
+            </article>
+          </div>
+
+          <div class="end-state reveal">
+            <div>
+              <h3>如果这件事做成，世界会变成什么样？</h3>
+              <p>
+                每个 Agent 都能带着自己的名字、权限和历史离开任何平台。
+                人类不需要相信某一家 AI 公司“会守规矩”，而是能在动作发生前检查规则，
+                在动作发生后重放证据。Agent 经济越快，这层基础设施越不可缺。
+              </p>
+            </div>
+            <div class="end-state-grid">
+              <div class="end-state-item">
+                <small>IDENTITY</small>
+                <b>每个 Agent 有一个可读、可解析的名字</b>
+              </div>
+              <div class="end-state-item">
+                <small>PERMISSION</small>
+                <b>每个动作先经过一份可执行的规则包</b>
+              </div>
+              <div class="end-state-item">
+                <small>OWNERSHIP</small>
+                <b>规则属于用户，可以组合和转让</b>
+              </div>
+              <div class="end-state-item">
+                <small>PROOF</small>
+                <b>每次关键决策都能被独立复核</b>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">09 / Why TapeID can win</div>
+              <h2>我们抢的不是 AI 应用的入口，是签名之前那 100 毫秒。</h2>
+            </div>
+            <p>
+              谁控制“这笔动作能不能发生”，谁就掌握了 Agent 经济最关键的信任位置。
+              大模型可以换、钱包可以换、应用可以换，但用户对底线的所有权和证明需求不会消失。
+            </p>
+          </div>
+
+          <div class="why-grid reveal">
+            <article class="why-card">
+              <span class="index">01</span>
+              <h3>卡在不可绕过的控制点</h3>
+              <p>
+                TapeID 不跟大模型争谁更聪明。它坐在意图与签名之间：
+                只要动作会动钱、动权限或造成不可逆后果，就必须先回答“凭什么允许”。
+              </p>
+            </article>
+            <article class="why-card">
+              <span class="index">02</span>
+              <h3>资产所有权创造留存</h3>
+              <p>
+                用户配置的不只是设置，而是一个能带走、组合和出售的身份包。
+                迁移成本不再来自平台锁定，而来自用户自己积累的规则价值。
+              </p>
+            </article>
+            <article class="why-card">
+              <span class="index">03</span>
+              <h3>开放格式创造网络效应</h3>
+              <p>
+                同一个规则包能服务钱包、游戏和 Agent 平台。接入方越多，
+                可复用的规则、开发者和证据网络越有价值，新的接入方越有动力加入。
+              </p>
+            </article>
+            <article class="why-card">
+              <span class="index">04</span>
+              <h3>所有权与证据形成复利</h3>
+              <p>
+                身份被使用后产生可信历史，历史让规则更有价值，更多规则又带来更多使用。
+                这是普通 SaaS 配置页很难形成的资产型增长飞轮。
+              </p>
+            </article>
+          </div>
+
+          <div class="flywheel reveal" aria-label="TapeID 增长飞轮">
+            <div class="flywheel-step">更多 Agent<br />开始行动</div>
+            <span class="flywheel-arrow" aria-hidden="true">→</span>
+            <div class="flywheel-step">更多权限<br />需要配置</div>
+            <span class="flywheel-arrow" aria-hidden="true">→</span>
+            <div class="flywheel-step">更多模板<br />与应用接入</div>
+            <span class="flywheel-arrow" aria-hidden="true">→</span>
+            <div class="flywheel-step">更多可验证<br />使用证据</div>
+            <span class="flywheel-arrow" aria-hidden="true">→</span>
+            <div class="flywheel-step">更强标准<br />吸引更多 Agent</div>
+          </div>
+
+          <div class="bull-economics reveal">
+            <article class="economics-panel">
+              <h3>一个保守算法，也能看到足够大的上限。</h3>
+              <div class="equation">
+                <div class="equation-item">
+                  <b>100M</b>
+                  <small>未来 Agent<br />数量情景</small>
+                </div>
+                <span class="equation-symbol">×</span>
+                <div class="equation-item">
+                  <b>5%</b>
+                  <small>愿意为可验证<br />权限付费</small>
+                </div>
+                <span class="equation-symbol">×</span>
+                <div class="equation-item">
+                  <b>$24</b>
+                  <small>平均年费<br />情景</small>
+                </div>
+                <span class="equation-symbol">=</span>
+                <div class="economics-result">
+                  <b>$120M</b>
+                  <small>年度经常性收入情景</small>
+                </div>
+              </div>
+              <p class="economics-note">
+                这是用于说明商业空间的假设，不是收入预测。它还没有计入二级市场、
+                模板分润、企业认证、API 用量和行为证据服务。
+              </p>
+            </article>
+
+            <article class="evidence-panel">
+              <h3>不是只有故事：闭环已经写出来、跑起来。</h3>
+              <ul class="evidence-list">
+                <li><span>名字与多张电路在一次交易中原子创建，失败则全部回滚</span><b>BUILT</b></li>
+                <li><span>价格参数、白名单和每日预算可由签名卡片更新</span><b>BUILT</b></li>
+                <li><span>决策输出 allow / ask / deny，签名器拒绝未批准动作</span><b>BUILT</b></li>
+                <li><span>名字和整包电路可以一起挂单、一起转让</span><b>BUILT</b></li>
+                <li><span>750+ 自动化检查覆盖前端、API、协议与合约</span><b>PASSED</b></li>
+                <li><span>Sepolia 功能测试网已部署，可进行完整公众测试</span><b>LIVE</b></li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="confidence-strip reveal">
+            <div class="confidence-item">
+              <b>ONE</b>
+              <span>一个身份包，原子地绑定名字、规则和控制权</span>
+            </div>
+            <div class="confidence-item">
+              <b>THREE</b>
+              <span>三种决策结果，让自动化与人工审批自然协作</span>
+            </div>
+            <div class="confidence-item">
+              <b>MULTI</b>
+              <span>多张电路共同描述一个 Agent 的完整行为边界</span>
+            </div>
+            <div class="confidence-item">
+              <b>PORTABLE</b>
+              <span>规则和身份可以跨平台携带，也能作为资产转让</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="roadmap">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-kicker">10 / Roadmap</div>
+              <h2>从一张消费权限，走到 Agent 的行为基础设施。</h2>
+            </div>
+            <p>
+              路线不是“做更多页面”，而是把同一条链路上的所有权、执行和验证逐步做深。
+            </p>
+          </div>
+
+          <div class="roadmap reveal">
+            <article class="phase current">
+              <span class="phase-label">NOW · FUNCTIONAL TESTNET</span>
+              <h3>先把闭环跑通</h3>
+              <p>Sepolia 功能测试网已经部署，可以验证完整产品流程。</p>
+              <ul>
+                <li>名字 + 多电路原子购买</li>
+                <li>allow / ask / deny 规则判断</li>
+                <li>签名器拒绝未批准动作</li>
+                <li>名字与电路整包转售</li>
+              </ul>
+            </article>
+            <article class="phase">
+              <span class="phase-label">NEXT · PRODUCT-MARKET FIT</span>
+              <h3>把第一批场景做深</h3>
+              <p>围绕 Agent 花钱、API 权限和任务验收积累真实使用。</p>
+              <ul>
+                <li>钱包与 Agent 框架接入</li>
+                <li>可复用规则模板市场</li>
+                <li>真实的规则调用证据</li>
+                <li>首批外部游戏与 Agent 客户</li>
+              </ul>
+            </article>
+            <article class="phase">
+              <span class="phase-label">LATER · PERMISSION NETWORK</span>
+              <h3>成为跨平台标准</h3>
+              <p>让一个规则包可以被不同钱包、游戏和 Agent 共同读取与验证。</p>
+              <ul>
+                <li>创作者发行与分润</li>
+                <li>认证规则和企业审计</li>
+                <li>跨应用身份与权限解析</li>
+                <li>开放协议与开发者生态</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="proof-strip reveal">
+            <p>
+              <strong>技术状态说明：</strong>
+              当前网站连接 Sepolia 功能测试网，使用 mock registry、TapeOut 和测试 USDT
+              完成产品验证。它不是生产环境，也没有经过独立安全审计。
+            </p>
+            <div class="proof-links">
+              <a href="https://sepolia.etherscan.io/address/0x72270b9faf7533797a358275c2867e49dd5df4ab" target="_blank" rel="noreferrer">REGISTRAR ↗</a>
+              <a href="https://sepolia.etherscan.io/address/0xbd868c0ff3ec0ba7884416f5bfdabbf7b3176ac7" target="_blank" rel="noreferrer">CHECKOUT ↗</a>
+              <a href="https://sepolia.etherscan.io/address/0x5c54e772f40df64ff4edc506e445efb8cb2e212d" target="_blank" rel="noreferrer">MARKET ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="final-cta">
+          <section class="cta-panel reveal">
+            <div class="section-kicker">THE THESIS</div>
+            <h2>身份层回答“它是谁”。<br />TapeID 回答“它凭什么被允许”。</h2>
+            <p>
+              Agent 会越来越多，模型会越来越强。真正稀缺的不是又一个会发币的 AI，
+              而是每个 Agent 都能随身携带、任何人可验证、用户可以真正拥有的行为底线。
+            </p>
+            <div class="hero-actions" style="margin-bottom: 0">
+              <a class="button button-primary" href="https://tapeid.xyz/packages">进入 Sepolia 测试</a>
+              <a class="button button-secondary" href="https://tapeid.xyz/docs/concepts/agentic-wallets">阅读产品文档</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <p>
+          TapeID is an independent project and is not affiliated with, endorsed by or a product of
+          Binance, BNB Chain, TapeOut, OKX or X Layer. This page describes a functional testnet demo,
+          not a production or audited financial service. Circuit NFTs represent verifiable policy
+          configurations; they do not guarantee profit or eliminate smart-contract risk.
+        </p>
+        <span class="footer-brand">TapeID / 2026</span>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const scenarios = [...document.querySelectorAll(".scenario")];
+        const requestTitle = document.querySelector("#request-title");
+        const payeeState = document.querySelector("#payee-state");
+        const verdict = document.querySelector("#verdict");
+        const verdictIcon = document.querySelector("#verdict-icon");
+        const decisionReason = document.querySelector("#decision-reason");
+        const signerAction = document.querySelector("#signer-action");
+        const remaining = document.querySelector("#remaining");
+
+        const render = (amount, known) => {
+          const left = 70;
+          const overBudget = amount > left;
+
+          requestTitle.textContent = known
+            ? `向熟悉商户付款 ${amount} USDT`
+            : `向陌生地址付款 ${amount} USDT`;
+          payeeState.textContent = known ? "已白名单" : "未验证";
+          remaining.textContent = `${left} USDT`;
+
+          if (overBudget) {
+            verdict.textContent = "DENY";
+            verdictIcon.textContent = "×";
+            decisionReason.textContent =
+              "这笔请求超过今天的剩余额度。无论收款方是谁，签名器都不会执行。";
+            signerAction.textContent = "STOP";
+            return;
+          }
+
+          if (!known) {
+            verdict.textContent = "ASK";
+            verdictIcon.textContent = "?";
+            decisionReason.textContent =
+              "金额没有超预算，但收款方是第一次出现。暂时不签名，先把请求交给人确认。";
+            signerAction.textContent = "WAIT FOR HUMAN";
+            return;
+          }
+
+          verdict.textContent = "ALLOW";
+          verdictIcon.textContent = "✓";
+          decisionReason.textContent =
+            "金额在今日剩余额度内，且收款方已经通过白名单。签名器可以继续执行。";
+          signerAction.textContent = "EXECUTE";
+        };
+
+        scenarios.forEach((button) => {
+          button.addEventListener("click", () => {
+            scenarios.forEach((item) => item.classList.remove("active"));
+            button.classList.add("active");
+            render(Number(button.dataset.amount), button.dataset.known === "true");
+          });
+        });
+
+        try {
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("motion");
+          }
+        } catch {}
+
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12 },
+          );
+          document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+        } else {
+          document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
+        }
+      })();
+    </script>
+  </body>
+</html>

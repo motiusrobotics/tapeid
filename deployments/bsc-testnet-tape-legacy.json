@@ -1,0 +1,49 @@
+{
+  "$comment": "bsc-testnet functional demo. Mock Durin/TapeOut/USDT; not a production registry or processor.",
+  "chain": {
+    "name": "bsc-testnet",
+    "chainId": 97,
+    "rpcUrl": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+    "explorer": "https://testnet.bscscan.com"
+  },
+  "rootName": "tape",
+  "baseNode": "0x27410b46b28e9a748c21f99c36dd022a660e740bd45c0a696b2e5c47a3396999",
+  "deployer": "0xe3b84575cae0902F4df906DDA3F32bBE6F92439d",
+  "registry": "0xa6c54a0a9cd9576527b66500ec3ab36a253a5207",
+  "registrar": "0x2dc57b951a42b7d86449cd7928dcbab67867a780",
+  "processor": "0x5dd14afbcf43b7f671964a99e19ddcea0d29a5e7",
+  "transistors": "0xe18432ae1f431da70ad005e4e6357204d5a3e00d",
+  "paymentToken": "0xb6988522ce4ae9871f4f683855b89ccd24f4101f",
+  "checkout": "0x6a3b12532f8e562f99e3292380e7f69d32e10b32",
+  "market": "0xe3b6d07348dd82158f271450ad6c02c0fda38a12",
+  "transactions": {
+    "registry": {
+      "address": "0xa6c54a0a9cd9576527b66500ec3ab36a253a5207",
+      "txHash": "0xd55b0a80621b9916ac468bd88516836aa99c7cb44236fe005f3f400d19ce915c"
+    },
+    "registrar": {
+      "address": "0x2dc57b951a42b7d86449cd7928dcbab67867a780",
+      "txHash": "0xd8845698efde11ca15fd592f87740b0ef3a5e0f6bc435e2fb7790d57893f2a37"
+    },
+    "transistors": {
+      "address": "0xe18432ae1f431da70ad005e4e6357204d5a3e00d",
+      "txHash": "0x7f1e7a61914d1384ccf90256ac43c3043be9329a604184d9bed901441ca0d452"
+    },
+    "processor": {
+      "address": "0x5dd14afbcf43b7f671964a99e19ddcea0d29a5e7",
+      "txHash": "0x1f33e9f71e5275d52d940d386d93cd069a94a84a5889d6aaa621b770e7be1f1c"
+    },
+    "paymentToken": {
+      "address": "0xb6988522ce4ae9871f4f683855b89ccd24f4101f",
+      "txHash": "0x27abbb3b11325def0ed36b7ef02d08bb53364d6511c25cd09b416023bdca172a"
+    },
+    "checkout": {
+      "address": "0x6a3b12532f8e562f99e3292380e7f69d32e10b32",
+      "txHash": "0xd8304e0f6633596bd382b221ca0f603d0cd4d98103564943063c3c74d4789ddc"
+    },
+    "market": {
+      "address": "0xe3b6d07348dd82158f271450ad6c02c0fda38a12",
+      "txHash": "0x0318685125bb03ab3a35409cdbfb2952e58f6dca671b22df0e50b992a22a9ab0"
+    }
+  }
+}

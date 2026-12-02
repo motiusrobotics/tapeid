@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TapeID · X Layer 主网部署</title>
+  <style>
+    :root { color-scheme: dark; --bg:#090b0f; --card:#11151c; --line:#26303d; --ink:#f4f7fb; --muted:#96a2b2; --ok:#49d28c; --warn:#ffbd5a; --bad:#ff7777; --accent:#7aa7ff; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:radial-gradient(circle at 18% 0%,#17223a 0,transparent 34%),var(--bg); color:var(--ink); font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(980px,calc(100% - 32px)); margin:36px auto 80px; }
+    h1 { margin:0; font-size:clamp(30px,5vw,52px); letter-spacing:-.045em; line-height:1.02; }
+    h2 { margin:0 0 12px; font-size:19px; }
+    p { margin:8px 0; }
+    code,.mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    code { overflow-wrap:anywhere; color:#c9dcff; }
+    .lede { max-width:780px; color:var(--muted); font-size:17px; }
+    .grid { display:grid; grid-template-columns:1.2fr .8fr; gap:16px; margin-top:24px; }
+    .card { border:1px solid var(--line); border-radius:18px; background:color-mix(in srgb,var(--card) 94%,transparent); padding:20px; box-shadow:0 16px 50px #0005; }
+    .hero { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .badge { display:inline-flex; align-items:center; gap:7px; padding:6px 10px; border:1px solid #31513f; border-radius:999px; color:var(--ok); background:#10261b; font-size:13px; }
+    .dot { width:8px; height:8px; border-radius:50%; background:currentColor; box-shadow:0 0 14px currentColor; }
+    button { border:0; border-radius:12px; padding:12px 17px; font:inherit; font-weight:700; cursor:pointer; background:var(--accent); color:#08101d; }
+    button.secondary { background:#202b39; color:var(--ink); border:1px solid #344157; }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+    .address { display:flex; gap:8px; align-items:center; justify-content:space-between; background:#0a0f16; border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:12px; }
+    .address code { font-size:13px; }
+    dl { display:grid; grid-template-columns:max-content 1fr; gap:8px 14px; margin:16px 0 0; }
+    dt { color:var(--muted); }
+    dd { margin:0; min-width:0; }
+    .stepbox { margin-top:16px; border:1px solid #33415a; background:#0d1420; border-radius:14px; padding:16px; }
+    .stepbox strong { display:block; font-size:18px; margin-bottom:4px; }
+    .status { border-radius:12px; padding:12px; margin-top:14px; white-space:pre-wrap; }
+    .status.info { background:#111c2b; border:1px solid #2c466c; }
+    .status.ok { background:#0f2419; border:1px solid #286344; color:#bdf7d4; }
+    .status.warn { background:#251d0f; border:1px solid #665029; color:#ffe0a9; }
+    .status.bad { background:#291214; border:1px solid #6e3338; color:#ffc4c8; }
+    .steps { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:7px; }
+    .steps li { display:flex; gap:9px; color:var(--muted); font-size:13px; }
+    .steps li.done { color:var(--ok); }
+    .steps li.current { color:var(--ink); font-weight:700; }
+    .num { width:22px; height:22px; flex:0 0 22px; border:1px solid currentColor; border-radius:50%; display:grid; place-items:center; font-size:11px; }
+    .warnline { color:var(--warn); }
+    .evidence { margin-top:16px; font-size:12px; color:var(--muted); }
+    a { color:#9ec0ff; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } main { margin-top:22px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div>
+      <div class="badge"><span class="dot"></span>X Layer mainnet · chain 196</div>
+      <h1>TapeID<br>上主网，不靠一句“即将上线”</h1>
+      <p class="lede">页面只准备交易，签名始终发生在你打开的钱包。每一笔确认后，服务器会重新读取回执并把地址写入部署记录。</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. 连接部署钱包</h2>
+      <p>建议使用你控制的所有者钱包。完整部署约需 <b>0.25 OKB</b> gas/流片费，以及 <b id="bem-target">0.6245 BEM</b>：创建处理器、注入 5,000 NAND 储备并流片公共 Guard。</p>
+      <div class="actions">
+        <button id="connect">连接 OKX Wallet</button>
+        <button id="refresh" class="secondary">刷新链上状态</button>
+      </div>
+      <div id="wallet" class="status info">尚未连接钱包。</div>
+    </section>
+
+    <aside class="card">
+      <h2>电路</h2>
+      <dl>
+        <dt>规则</dt><dd>AI 花钱守卫</dd>
+        <dt>NAND</dt><dd id="gates">45 门</dd>
+        <dt>深度</dt><dd id="depth">18</dd>
+        <dt>输入 / 输出</dt><dd id="io">10 / 2</dd>
+        <dt>字节</dt><dd id="bytes">315</dd>
+      </dl>
+      <p class="evidence">网表 SHA-256<br><code id="sha">311600a660664000a6dfc2eee62e81e64ec3b3fb93a6693e966e5b7079585ee0</code></p>
+    </aside>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <h2>2. 部署流程</h2>
+    <div id="next" class="stepbox">
+      <strong>等待连接</strong>
+      <span>连接钱包后显示下一笔交易。</span>
+    </div>
+    <div class="actions">
+      <button id="advance" disabled>签名下一笔</button>
+      <button id="verify" class="secondary" disabled>复核链上部署</button>
+    </div>
+    <div id="progress" class="status info">尚未开始。</div>
+    <ol id="steps" class="steps"></ol>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>3. 部署完成后的证据</h2>
+    <div id="result" class="status info">所有地址和交易哈希会在确认后出现在这里。</div>
+  </section>
+</main>
+
+<script>
+const chainIdHex = '0xc4';
+const explorer = 'https://www.oklink.com/xlayer';
+let account = null;
+let snapshot = null;
+let busy = false;
+
+const $ = (id) => document.getElementById(id);
+const short = (value) => value ? `${value.slice(0, 8)}…${value.slice(-6)}` : '—';
+const stepOrder = [
+  'deploy-registry-implementation','deploy-registry-factory','deploy-registry','deploy-registrar',
+  'add-registrar','allow-issuer-relayer','open-registration','deploy-record-registry',
+  'set-record-verifier','approve-factory-bem','create-processor','deploy-checkout',
+  'allow-checkout','deploy-market','fund-issuer-gas','approve-reserve-bem','fund-reserve',
+  'approve-canonical-bem','mint-canonical-nand','tapeout','register-demo','verify'
+];
+
+function setProgress(text, kind = 'info') {
+  $('progress').className = `status ${kind}`;
+  $('progress').textContent = text;
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    ...options,
+    headers: { 'content-type': 'application/json', ...(options.headers || {}) },
+  });
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+  return payload;
+}
+
+function renderSteps(current) {
+  const complete = new Set(snapshot?.state?.completed || []);
+  if (snapshot?.state?.circuitId) complete.add('tapeout');
+  if (snapshot?.state?.demoName) complete.add('register-demo');
+  if (snapshot?.state?.verified) complete.add('verify');
+  $('steps').innerHTML = stepOrder.map((step, index) => {
+    const cls = complete.has(step) ? 'done' : step === current ? 'current' : '';
+    return `<li class="${cls}"><span class="num">${complete.has(step) ? '✓' : index + 1}</span><span>${step}</span></li>`;
+  }).join('');
+}
+
+function render(nextTx) {
+  const balances = snapshot?.balances;
+  if (balances) {
+    $('wallet').className = 'status ok';
+    $('bem-target').textContent = `${snapshot.funding.bemTarget} BEM`;
+    $('wallet').textContent = `钱包：${account}\nOKB：${Number(balances.okbFormatted).toFixed(6)}\nBEM：${balances.bemFormatted}\n公共 Guard NAND：${balances.nand}`;
+  }
+  const current = snapshot?.current;
+  if (nextTx?.requiresSignature) {
+    $('next').innerHTML = `<strong>${nextTx.label}</strong><span>下一笔交易需要先用钱包签署 EIP-712 名字授权。点“签名下一笔”后会出现两次钱包确认：先签名，再发送交易。</span>`;
+  } else if (current === 'verify') {
+    $('next').innerHTML = `<strong>部署后复核</strong><span>读取处理器保存的网表字节，并重新调用 eval；这一步不发起交易。</span>`;
+  } else if (current === 'done') {
+    $('next').innerHTML = `<strong>全部完成</strong><span>网站配置和服务可以切换到这套 X Layer 地址。</span>`;
+  } else {
+    $('next').innerHTML = `<strong>${snapshot?.currentLabel || '准备中'}</strong><span>${nextTx?.explanation || '点击后会在钱包里打开一笔 X Layer 交易。'}</span>`;
+  }
+  $('advance').disabled = busy || !account || current === 'done';
+  $('advance').textContent = current === 'verify' ? '执行只读复核' : current === 'done' ? '已完成' : '签名下一笔';
+  $('verify').disabled = busy || !account || !snapshot?.state?.circuitId;
+  if (snapshot?.state?.verified) {
+    const s = snapshot.state;
+    $('result').className = 'status ok';
+    $('result').innerHTML = `处理器：<code>${s.processor}</code><br>Circuit：<b>#${s.circuitId}</b><br>演示名：<b>${s.demoName || '—'}</b><br>样例 eval：${s.verified.sampledInputs.map((v,i)=>`${v}→${s.verified.sampledOutputs[i]}`).join(' · ')}`;
+  } else {
+    const s = snapshot?.state || {};
+    $('result').className = 'status info';
+    $('result').textContent = `Registry：${s.registry || '—'}\nRegistrar：${s.registrar || '—'}\nRecord：${s.recordRegistry || '—'}\nCheckout：${s.checkout || '—'}\nMarket：${s.market || '—'}\nProcessor：${s.processor || '—'}\nCircuit：${s.circuitId ? '#' + s.circuitId : '—'}`;
+  }
+  renderSteps(current);
+}
+
+async function refresh() {
+  if (!account) return;
+  snapshot = await api(`/api/status?wallet=${encodeURIComponent(account)}`);
+  let nextTx = null;
+  if (snapshot.current !== 'done' && snapshot.current !== 'verify') {
+    nextTx = await api('/api/prepare', { method:'POST', body:JSON.stringify({ wallet:account }) });
+  }
+  render(nextTx);
+}
+
+async function connect() {
+  if (!window.ethereum) throw new Error('没有检测到钱包扩展。请用已解锁的 OKX Wallet 浏览器打开。');
+  const [who] = await window.ethereum.request({ method:'eth_requestAccounts' });
+  account = who;
+  const current = await window.ethereum.request({ method:'eth_chainId' });
+  if (current.toLowerCase() !== chainIdHex) {
+    try {
+      await window.ethereum.request({ method:'wallet_switchEthereumChain', params:[{ chainId:chainIdHex }] });
+    } catch (error) {
+      if (error.code === 4902 || String(error.message).includes('Unrecognized')) {
+        await window.ethereum.request({ method:'wallet_addEthereumChain', params:[{
+          chainId:'0xc4', chainName:'X Layer', nativeCurrency:{ name:'OKB',symbol:'OKB',decimals:18 },
+          rpcUrls:['https://rpc.xlayer.tech'], blockExplorerUrls:['https://www.oklink.com/xlayer']
+        }] });
+      } else throw error;
+    }
+  }
+  $('wallet').className = 'status ok';
+  $('wallet').textContent = `已连接：${account}`;
+  await refresh();
+}
+
+async function wait(hash) {
+  for (let i = 0; i < 180; i++) {
+    const receipt = await window.ethereum.request({ method:'eth_getTransactionReceipt', params:[hash] });
+    if (receipt) return receipt;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+  }
+  throw new Error('等待链上确认超时。交易仍可能成功，请重新打开页面刷新状态。');
+}
+
+async function advance() {
+  if (busy || !account) return;
+  busy = true; render();
+  try {
+    if (snapshot.current === 'verify') return await verify();
+    const prepared = await api('/api/prepare', { method:'POST', body:JSON.stringify({ wallet:account }) });
+    if (prepared.kind === 'done') return await refresh();
+    let signature = null;
+    if (prepared.requiresSignature) {
+      setProgress('请在钱包里签署名字授权（免费，不发交易）...');
+      const sig = await window.ethereum.request({
+        method:'eth_signTypedData_v4',
+        params:[account, JSON.stringify(prepared.typedData)],
+      });
+      signature = { typedData:JSON.stringify(prepared.typedData), signature:sig };
+    }
+    const tx = signature
+      ? await api('/api/prepare', { method:'POST', body:JSON.stringify({ wallet:account, signature }) })
+      : prepared;
+    setProgress(`请在钱包里确认：${tx.label}`);
+    const hash = await window.ethereum.request({
+      method:'eth_sendTransaction',
+      params:[{ from:account, to:tx.to || undefined, data:tx.data, value:`0x${BigInt(tx.value).toString(16)}` }],
+    });
+    setProgress(`已发送 ${hash}\n等待 X Layer 确认...`);
+    await wait(hash);
+    setProgress('交易已确认，服务器正在复核回执...');
+    snapshot = await api('/api/confirm', { method:'POST', body:JSON.stringify({ wallet:account, hash }) });
+    setProgress(`完成：${tx.label}`, 'ok');
+    await refresh();
+  } catch (error) {
+    setProgress(error.message || String(error), 'bad');
+  } finally {
+    busy = false; render();
+  }
+}
+
+async function verify() {
+  if (busy || !account) return;
+  busy = true;
+  try {
+    setProgress('重新读取链上网表并调用 eval，不需要签名...');
+    snapshot = await api('/api/verify', { method:'POST', body:JSON.stringify({ wallet:account }) });
+    setProgress('复核通过：链上保存的正是 45 门守卫电路，抽样 eval 已返回。', 'ok');
+  } catch (error) {
+    setProgress(error.message || String(error), 'bad');
+  } finally {
+    busy = false; render();
+  }
+}
+
+$('connect').addEventListener('click', () => connect().catch((error) => setProgress(error.message, 'bad')));
+$('refresh').addEventListener('click', () => refresh().catch((error) => setProgress(error.message, 'bad')));
+$('advance').addEventListener('click', advance);
+$('verify').addEventListener('click', verify);
+</script>
+</body>
+</html>

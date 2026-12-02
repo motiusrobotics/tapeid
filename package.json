@@ -1,0 +1,32 @@
+{
+  "name": "tapeid",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TapeID — the verifiable policy layer for agentic wallets",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "check": "pnpm typecheck && pnpm test && pnpm test:contracts && pnpm claims:check && pnpm web:i18n",
+    "claims:check": "node scripts/check-public-claims.mjs",
+    "clean": "pnpm -r --if-present clean",
+    "fetch:erc8412": "node scripts/fetch-erc8412-vectors.mjs",
+    "gen:web-bytecode": "node scripts/generate-web-bytecode.mjs",
+    "hygiene": "node scripts/hygiene-scan.mjs",
+    "install:all": "pnpm install",
+    "review:package": "node scripts/build-review-package.mjs",
+    "skill:publish": "node scripts/build-skill-hub.mjs",
+    "test": "pnpm build && pnpm -r --if-present test",
+    "test:contracts": "cd contracts && forge test -vv",
+    "typecheck": "pnpm build && pnpm -r --if-present typecheck",
+    "verify:local": "./scripts/verify-local.sh",
+    "verify:vectors": "node packages/verify/dist/cli.js --vectors packages/verify/test/fixtures/erc8412",
+    "web:i18n": "node scripts/check-web-languages.mjs"
+  },
+  "devDependencies": {
+    "viem": "2.56.9",
+    "typescript": "5.9.3",
+    "ethers": "6.17.0"
+  }
+}

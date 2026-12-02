@@ -1,0 +1,57 @@
+{
+  "$comment": "TapeID runs on X Layer mainnet (196). Names use the ENS root tapeid.eth. Product contract addresses stay empty until their signed X Layer deployment receipts are confirmed.",
+  "l1": {
+    "name": "mainnet",
+    "chainId": 1,
+    "rpcEnv": "MAINNET_RPC_URL",
+    "durinL1Resolver": ""
+  },
+  "l2": {
+    "$comment": "X Layer name registry and product contracts. The Durin factory is a TapeID deployment because Durin does not publish an X Layer factory.",
+    "name": "xlayer",
+    "chainId": 196,
+    "rpcEnv": "XLAYER_RPC_URL",
+    "rpcDefault": "https://rpc.xlayer.tech",
+    "explorer": "https://www.oklink.com/xlayer",
+    "durinRegistryFactory": "0x54f1b302b04232e1ce1a3f07e6ba3fdf8c237311",
+    "l2Registry": "0xda6915474d2baded0d8629a3a01deb423dd6f5e2",
+    "registrar": "0xca04cdb42133c112be827fe4d4b626a1ea52c309",
+    "packageCheckout": "",
+    "packageMarket": "",
+    "usdc": "",
+    "$comment_usdc": "No stablecoin is enabled for purchases yet. Name purchase stays disabled until its X Layer payment token and treasury are chosen."
+  },
+  "l2Testnet": {
+    "name": "xlayer-testnet",
+    "chainId": 1952,
+    "rpcEnv": "XLAYER_TESTNET_RPC_URL",
+    "rpcDefault": "",
+    "explorer": "",
+    "durinRegistryFactory": "",
+    "l2Registry": "",
+    "registrar": "",
+    "packageCheckout": "",
+    "packageMarket": "",
+    "usdc": ""
+  },
+  "tapeout": {
+    "$comment": "The 45-gate TapeID spending guard is taped out on the TapeID processor on X Layer. Circuit #1 and every transaction are recorded in deployments/xlayer-processor.json.",
+    "chainId": 196,
+    "factory": "0x1f09daefa827f02cbb40967cc91b259763760761",
+    "processor": "0xba2bdac7d42d1b141cf43e8b5d0a9ffb19fc91c0",
+    "transistors": "0x165320d844b38f3b8408576d7ad7ea87206aab9d",
+    "nandTokenId": 0,
+    "tapeoutFeeWei": "1300000000000000",
+    "protocolFeeWei": "1000000",
+    "defaultCircuitId": "1",
+    "defaultRules": {
+      "unitUsd": 10,
+      "dailyBudgetUsd": 100,
+      "payees": []
+    }
+  },
+  "payments": {
+    "$comment": "Payment-stamp scanning is disabled until the final X Layer merchant tokens are selected. Rules remain visible and do not silently treat another chain's token as an X Layer payment.",
+    "chains": []
+  }
+}

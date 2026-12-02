@@ -1,0 +1,49 @@
+{
+  "$comment": "sepolia functional demo. Mock Durin/TapeOut/USDT; not a production registry or processor.",
+  "chain": {
+    "name": "sepolia",
+    "chainId": 11155111,
+    "rpcUrl": "https://ethereum-sepolia-rpc.publicnode.com",
+    "explorer": "https://sepolia.etherscan.io"
+  },
+  "rootName": "tape",
+  "baseNode": "0x27410b46b28e9a748c21f99c36dd022a660e740bd45c0a696b2e5c47a3396999",
+  "deployer": "0x08706dB9506D2fC3f2a61354b815d3b60611437c",
+  "registry": "0x2863e53735ac2d755612948b53ec8681d76f44c8",
+  "registrar": "0x72270b9faf7533797a358275c2867e49dd5df4ab",
+  "processor": "0x51a5df2b4af3c4190fa7e5729e335e79b0f9051a",
+  "transistors": "0x0b4d1d12fb7b93ac25e3212cb25d312c4f33e8f6",
+  "paymentToken": "0x807a00b81d246a9dea4c3aca5be1b928c3dd72c9",
+  "checkout": "0xbd868c0ff3ec0ba7884416f5bfdabbf7b3176ac7",
+  "market": "0x5c54e772f40df64ff4edc506e445efb8cb2e212d",
+  "transactions": {
+    "registry": {
+      "address": "0x2863e53735ac2d755612948b53ec8681d76f44c8",
+      "txHash": "0x764623d1bdc7d77cd0812808bb6a8389d72dc002f03502a98c0ee9256543191d"
+    },
+    "registrar": {
+      "address": "0x72270b9faf7533797a358275c2867e49dd5df4ab",
+      "txHash": "0x52f6758434e62c6ab1bcd7fe4b6d5d039654aae61cd1a76112ad899384f1d0a0"
+    },
+    "transistors": {
+      "address": "0x0b4d1d12fb7b93ac25e3212cb25d312c4f33e8f6",
+      "txHash": "0xaa250301ad209bba35cc86775eff7b08e9b6100b9c919a6f52da53e8cf4fbcbe"
+    },
+    "processor": {
+      "address": "0x51a5df2b4af3c4190fa7e5729e335e79b0f9051a",
+      "txHash": "0x1524da4b6631f71cb2076b7f42f3b0f68d2a7c0564b3f61801ca4f4dcf07826d"
+    },
+    "paymentToken": {
+      "address": "0x807a00b81d246a9dea4c3aca5be1b928c3dd72c9",
+      "txHash": "0xedcb13b2eda12b067f5a61c865d0f32764adf8d7fc7607e33cd4ee730ba5b124"
+    },
+    "checkout": {
+      "address": "0xbd868c0ff3ec0ba7884416f5bfdabbf7b3176ac7",
+      "txHash": "0xf60cde86fbd374fa11f0b3d0d0d6dda9f2ac972dc056b24d96bcf79c4d8bf16b"
+    },
+    "market": {
+      "address": "0x5c54e772f40df64ff4edc506e445efb8cb2e212d",
+      "txHash": "0x6b26a50e33f34298e2cad47ab885afd332f5739e3e14710125f93754b5b7c41e"
+    }
+  }
+}

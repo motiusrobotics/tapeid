@@ -1,0 +1,19 @@
+{
+  "$comment": "tapeid.xyz and tapeid.eth are the TapeID identity root. Names and product contracts are issued on X Layer under `name.tapeid.eth`; ENS resolution is connected separately through the root name owned outside the server.",
+  "productName": "TapeID",
+  "tagline": {
+    "en": "A wallet gives AI hands. TapeID gives it limits.",
+    "zh": "钱包给 AI 一双手，TapeID 给它底线。"
+  },
+  "siteUrl": "https://tapeid.xyz",
+  "supportEmail": "support@tapeid.xyz",
+  "rootName": "tapeid.eth",
+  "legalDisclaimer": {
+    "en": "TapeID is an independent X Layer × TapeOut hackathon project built on TapeOut and X Layer. It is not an official product of TapeOut or OKX. Contracts and evaluations are live on X Layer mainnet, but the service has not been independently audited.",
+    "zh": "TapeID 是独立参赛项目，构建于 TapeOut 与 X Layer 之上，不是 TapeOut 或 OKX 官方产品。合约和评估已在 X Layer 主网运行，但服务尚未经过独立审计。"
+  },
+  "naming": {
+    "subnameSuffix": "tapeid.eth",
+    "exampleLabel": "atlas"
+  }
+}
