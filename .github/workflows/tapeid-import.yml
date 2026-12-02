@@ -1,6 +1,7 @@
 name: Import TapeID source
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - tapeid-source.zip
