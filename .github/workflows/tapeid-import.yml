@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack source
         run: |
-          unzip -q tapeid-source.zip -d .
+          unzip -oq tapeid-source.zip -d .
           rm tapeid-source.zip
           rm .github/workflows/tapeid-import.yml
           git config user.name "TapeID"
